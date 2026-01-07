@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Lexend, Nunito } from 'next/font/google';
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const lexend = Lexend({
+  variable: '--font-lexend',
   subsets: ['latin'],
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const nunito = Nunito({
+  variable: '--font-nunito',
   subsets: ['latin'],
 });
 
@@ -24,9 +24,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${lexend.variable} ${nunito.variable} antialiased`}>
+        <header className="text-3xl font-semibold text-black dark:text-zinc-50 bg-zinc-50">
+          <h1 className="p-6 font-nunito font-black">Word Sprout</h1>
+        </header>
         {children}
       </body>
     </html>
