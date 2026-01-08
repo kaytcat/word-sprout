@@ -25,7 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${lexend.variable} ${nunito.variable} antialiased`}>
-        <header className="text-3xl font-semibold text-black dark:text-zinc-50 bg-zinc-50">
+        <header className="text-3xl font-semibold text-black dark:text-zinc-50 bg-zinc-50 fixed">
           <h1 className="p-6 font-nunito font-black">Word Sprout</h1>
         </header>
         {children}
