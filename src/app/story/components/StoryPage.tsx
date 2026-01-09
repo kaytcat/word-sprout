@@ -48,7 +48,6 @@ const StoryPage = ({ text }: StoryPageProps) => {
 
     source.connect(worklet);
 
-    console.log('HALLO');
     const ws = new WebSocket('ws://localhost:3001');
     ws.binaryType = 'arraybuffer'; // important for sending raw PCM
     ws.onopen = () => {
@@ -56,7 +55,6 @@ const StoryPage = ({ text }: StoryPageProps) => {
 
       // Listen for messages from the worklet (PCM float32 chunks)
       worklet.port.onmessage = (event) => {
-        console.log('HERE IN message event');
         const float32 = event.data as Float32Array;
 
         socketRef.current?.send(float32.buffer);
