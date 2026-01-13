@@ -56,9 +56,14 @@ const StoryPage = ({ text }: StoryPageProps) => {
 
       // Listen for messages from the worklet (PCM float32 chunks)
       worklet.port.onmessage = (event) => {
-        const float32 = event.data as Float32Array;
+        const { speaking, samples } = event.data as {
+          speaking: boolean;
+          samples: Float32Array;
+        };
 
-        socketRef.current?.send(float32.buffer);
+        if (speaking) {
+          socketRef.current?.send(samples.buffer);
+        }
       };
     };
     // Handle messages from server
