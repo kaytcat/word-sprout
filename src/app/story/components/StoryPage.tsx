@@ -20,6 +20,7 @@ const StoryPage = ({ text }: StoryPageProps) => {
 
   const startReading = async () => {
     if (audioContextRef.current?.state === 'running') return;
+    if (socketRef.current?.readyState === WebSocket.OPEN) return;
 
     // Prompt user for permission to use mic - produces an audio stream
     const stream = await navigator.mediaDevices.getUserMedia({
@@ -55,9 +56,14 @@ const StoryPage = ({ text }: StoryPageProps) => {
 
       // Listen for messages from the worklet (PCM float32 chunks)
       worklet.port.onmessage = (event) => {
-        const float32 = event.data as Float32Array;
+        const { speaking, samples } = event.data as {
+          speaking: boolean;
+          samples: Float32Array;
+        };
 
-        socketRef.current?.send(float32.buffer);
+        if (speaking) {
+          socketRef.current?.send(samples.buffer);
+        }
       };
     };
     // Handle messages from server
@@ -74,6 +80,7 @@ const StoryPage = ({ text }: StoryPageProps) => {
   const stopReading = async () => {
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
+    socketRef.current = null;
 
     sourceRef.current?.disconnect();
     workletRef.current?.port.postMessage({ type: 'stop' });
