@@ -20,6 +20,7 @@ const StoryPage = ({ text }: StoryPageProps) => {
 
   const startReading = async () => {
     if (audioContextRef.current?.state === 'running') return;
+    if (socketRef.current?.readyState === WebSocket.OPEN) return;
 
     // Prompt user for permission to use mic - produces an audio stream
     const stream = await navigator.mediaDevices.getUserMedia({
@@ -74,6 +75,7 @@ const StoryPage = ({ text }: StoryPageProps) => {
   const stopReading = async () => {
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
+    socketRef.current = null;
 
     sourceRef.current?.disconnect();
     workletRef.current?.port.postMessage({ type: 'stop' });
