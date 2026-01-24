@@ -14,9 +14,9 @@ function getRMS(samples) {
  * In order for real-time audio processing to work, we need to convert audio data into PCM format.
  */
 class PCMProcessor extends AudioWorkletProcessor {
-  process(inputs) {
-    let avgRMS = 0;
+  avgRMS = 0;
 
+  process(inputs) {
     const input = inputs[0];
     if (!input || !input[0]) return true;
 
@@ -24,11 +24,11 @@ class PCMProcessor extends AudioWorkletProcessor {
     const samples = input[0];
     const rms = getRMS(samples);
 
-    avgRMS = SMOOTHING * avgRMS + (1 - SMOOTHING) * rms;
-    const isSpeaking = avgRMS > VOICE_THRESHOLD;
+    this.avgRMS = SMOOTHING * this.avgRMS + (1 - SMOOTHING) * rms;
+    const isSpeaking = this.avgRMS > VOICE_THRESHOLD;
 
     // Copy buffer (required!)
-    this.port.postMessage({ samples: samples.slice(0), speaking: isSpeaking });
+    this.port.postMessage({ samples: samples.slice(0), speaking: true });
 
     return true;
   }
