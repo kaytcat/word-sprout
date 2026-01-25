@@ -1,16 +1,31 @@
 interface StoryWordProps {
   word: string;
-  highlighted?: boolean;
+  highlightedStatus?: 'matched' | 'unmatched' | 'skipped';
   showTrailingSpace?: boolean;
 }
 
 const StoryWord = ({
   word,
-  highlighted = false,
+  highlightedStatus = 'unmatched',
   showTrailingSpace = false,
 }: StoryWordProps) => {
+  const getHighlightedStatusClass = (
+    status: StoryWordProps['highlightedStatus'],
+  ) => {
+    switch (status) {
+      case 'matched':
+        return 'text-green-500';
+      case 'unmatched':
+        return 'text-zinc-700';
+      case 'skipped':
+        return 'text-green-800';
+      default:
+        return '';
+    }
+  };
+
   return (
-    <span className={highlighted ? 'text-fuchsia-500' : undefined}>
+    <span className={getHighlightedStatusClass(highlightedStatus)}>
       {word}
       {showTrailingSpace && ' '}
     </span>

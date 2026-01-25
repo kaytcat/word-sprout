@@ -1,15 +1,9 @@
 import { useRef, useEffect, useState } from 'react';
 
-type TextResultType = {
-  type: 'result' | 'partial';
-  text: string;
-};
-
 interface useSpeechToTextReturn {
   startListening: () => void;
   stopListening: () => void;
-  partialText: TextResultType | null;
-  finalText: TextResultType | null;
+  spokenText: string[];
 }
 
 const useSpeechToText = (): useSpeechToTextReturn => {
@@ -18,16 +12,21 @@ const useSpeechToText = (): useSpeechToTextReturn => {
   const sourceRef = useRef<MediaStreamAudioSourceNode | null>(null);
   const workletRef = useRef<AudioWorkletNode | null>(null);
   const socketRef = useRef<WebSocket | null>(null);
-  const [partialText, setPartialText] = useState<TextResultType | null>(null);
-  const [finalText, setFinalText] = useState<TextResultType | null>(null);
-  console.log('WTF', partialText, finalText);
+  const [spokenText, setSpokenText] = useState<string[]>([]);
+
   const startListening = async () => {
     if (audioContextRef.current?.state === 'running') return;
     if (socketRef.current?.readyState === WebSocket.OPEN) return;
 
+    setSpokenText([]);
+
     // Prompt user for permission to use mic - produces an audio stream
     const stream = await navigator.mediaDevices.getUserMedia({
-      audio: true,
+      audio: {
+        noiseSuppression: true,
+        echoCancellation: true,
+        autoGainControl: true,
+      },
     });
     streamRef.current = stream;
 
@@ -35,8 +34,6 @@ const useSpeechToText = (): useSpeechToTextReturn => {
       sampleRate: 16000,
     });
     audioContextRef.current = audioContext;
-
-    console.log('SAMPLE RATE', audioContext.sampleRate);
 
     // Add the worklet module first
     await audioContext.audioWorklet.addModule('/pcm-processor.js');
@@ -72,20 +69,46 @@ const useSpeechToText = (): useSpeechToTextReturn => {
           speaking: boolean;
           samples: Float32Array;
         };
-        if (speaking) {
+        if (speaking && socketRef.current?.readyState === WebSocket.OPEN) {
           socketRef.current?.send(samples.buffer);
         }
       };
     };
+
+    function mergeOverlap(prev: string[], next: string[]): string[] {
+      if (!prev.length) return next;
+      if (!next.length) return prev;
+
+      const prevWords = prev;
+      const nextWords = next;
+
+      const maxOverlap = Math.min(prevWords.length, nextWords.length);
+
+      for (let overlap = maxOverlap; overlap > 0; overlap--) {
+        const prevSlice = prevWords.slice(-overlap).join(' ');
+        const nextSlice = nextWords.slice(0, overlap).join(' ');
+
+        if (prevSlice === nextSlice) {
+          return prevWords
+            .slice(0, prevWords.length - overlap)
+            .concat(nextWords);
+        }
+      }
+
+      return [...prev, ...next];
+    }
+
     // Handle messages from server
     ws.onmessage = (event: MessageEvent) => {
-      const results = JSON.parse(event.data);
-      console.log('Server says:', results);
-      if (results.type === 'result') {
-        setFinalText({ type: 'result', text: results.text });
-      } else {
-        setPartialText({ type: 'partial', text: results.text });
-      }
+      const { type, text } = JSON.parse(event.data);
+
+      if (!text) return;
+
+      setSpokenText((prev: string[]) => {
+        const results = mergeOverlap(prev, text.split(' '));
+
+        return results;
+      });
     };
     // Handle errors
     ws.onerror = (err) => console.error('socketRef error:', err);
@@ -98,9 +121,9 @@ const useSpeechToText = (): useSpeechToTextReturn => {
 
   const stopListening = async () => {
     // Tell server audio is finished
-    // if (socketRef.current?.readyState === WebSocket.OPEN) {
-    //   socketRef.current.send(JSON.stringify({ type: 'endOfStream' }));
-    // }
+    if (socketRef.current?.readyState === WebSocket.OPEN) {
+      socketRef.current.send(JSON.stringify({ type: 'endOfStream' }));
+    }
 
     // Stop audio
     streamRef.current?.getTracks().forEach((t) => t.stop());
@@ -127,7 +150,7 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     };
   }, []);
 
-  return { startListening, stopListening, partialText, finalText };
+  return { startListening, stopListening, spokenText };
 };
 
 export default useSpeechToText;
