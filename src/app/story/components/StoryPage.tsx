@@ -1,7 +1,10 @@
 'use client';
+import { useEffect, useState } from 'react';
+import classNames from 'classnames';
 
 import useSpeechToText from '../hooks/useSpeechToText';
 import StoryWord from './StoryWord';
+import styles from './index.module.css';
 
 interface StoryPageProps {
   text: string;
@@ -13,6 +16,8 @@ interface MatchedWords {
 }
 
 const StoryPage = ({ text }: StoryPageProps) => {
+  const [shouldAnimate, setShouldAnimate] = useState(false);
+  const [isListening, setIsListening] = useState(false);
   const arrayOfText = text.split(' ');
   const listOfWords = text
     .replace('.', '')
@@ -26,7 +31,6 @@ const StoryPage = ({ text }: StoryPageProps) => {
     );
 
   const { spokenText, stopListening, startListening } = useSpeechToText();
-
   const matchedWordsList = spokenText.reduce((acc: MatchedWords[], text) => {
     const matchedIndex = acc.findIndex(
       ({ word, status }) => word === text && status === 'unmatched',
@@ -43,33 +47,81 @@ const StoryPage = ({ text }: StoryPageProps) => {
     return acc;
   }, listOfWords);
 
+  const allWordsRead = matchedWordsList.every(
+    ({ status }) => status !== 'unmatched',
+  );
+
+  const handleStopListening = () => {
+    setIsListening(false);
+    stopListening();
+  };
+
+  const handleStartListening = () => {
+    setIsListening(true);
+    startListening();
+    setShouldAnimate(false);
+  };
+
+  useEffect(() => {
+    if (!allWordsRead || !isListening) return;
+    let timeoutFirst;
+    let timeoutSecond;
+
+    timeoutFirst = setTimeout(() => {
+      setShouldAnimate(true);
+      stopListening();
+    }, 1000);
+
+    // timeoutSecond = setTimeout(() => {
+    //   setShouldAnimate(false);
+    //   // setIsListening(false);
+    // }, 5000);
+
+    return () => {
+      clearTimeout(timeoutFirst);
+      clearTimeout(timeoutSecond);
+    };
+  }, [allWordsRead, isListening, stopListening]);
+
   return (
     <div>
-      <p className="text-6xl text-zinc-700 leading-none">
-        {matchedWordsList.map(({ word, status }, index) => {
-          return (
-            <StoryWord
-              word={arrayOfText[index]}
-              highlightedStatus={status}
-              showTrailingSpace={index < arrayOfText.length - 1}
-              key={index}
-            />
-          );
+      <p
+        className={classNames('text-6xl text-zinc-700 leading-none', {
+          [styles.animate]: shouldAnimate,
         })}
+      >
+        {isListening && (
+          <>
+            {matchedWordsList.map(({ word, status }, index) => {
+              return (
+                <StoryWord
+                  word={arrayOfText[index]}
+                  highlightedStatus={status}
+                  showTrailingSpace={index < arrayOfText.length - 1}
+                  key={index}
+                />
+              );
+            })}
+          </>
+        )}
       </p>
-      <button
-        type="button"
-        className="mt-4 bg-blue-500 text-white py-2 px-4 rounded"
-        onClick={startListening}
-      >
-        Start reading
-      </button>
-      <button
-        className="mt-4 ml-4 bg-red-500 text-white py-2 px-4 rounded"
-        onClick={stopListening}
-      >
-        Stop Recording
-      </button>
+      {!isListening && (
+        <button
+          type="button"
+          className="mt-4 bg-blue-500 text-white py-2 px-4 rounded"
+          onClick={handleStartListening}
+        >
+          Start reading
+        </button>
+      )}
+      {isListening && (
+        <button
+          className="mt-4 ml-4 bg-red-500 text-white py-2 px-4 rounded"
+          onClick={handleStopListening}
+        >
+          Stop Recording
+        </button>
+      )}
     </div>
   );
 };

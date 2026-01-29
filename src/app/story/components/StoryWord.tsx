@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 interface StoryWordProps {
   word: string;
   highlightedStatus?: 'matched' | 'unmatched' | 'skipped';
@@ -32,4 +34,4 @@ const StoryWord = ({
   );
 };
 
-export default StoryWord;
+export default memo(StoryWord);

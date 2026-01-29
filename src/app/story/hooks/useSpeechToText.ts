@@ -23,7 +23,7 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     // Prompt user for permission to use mic - produces an audio stream
     const stream = await navigator.mediaDevices.getUserMedia({
       audio: {
-        noiseSuppression: true,
+        noiseSuppression: false,
         echoCancellation: true,
         autoGainControl: true,
       },
