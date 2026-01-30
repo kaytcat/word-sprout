@@ -1,0 +1,21 @@
+export {};
+
+declare global {
+  interface SVGSVGElement {
+    svgatorPlayer?: {
+      ready(cb: (player: SvgatorPlayer) => void): void;
+    };
+  }
+
+  interface SvgatorPlayer {
+    play(): void;
+    currentTime: number;
+    pause(): void;
+    restart(): void;
+    seek(ms: number): void;
+    reverse(): void;
+    setSpeed(speed: number): void;
+    on(event: string, cb: () => void): void;
+    off(event: string, cb: () => void): void;
+  }
+}

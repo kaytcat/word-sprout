@@ -1,20 +1,37 @@
+import { memo } from 'react';
+
 interface StoryWordProps {
   word: string;
-  highlighted?: boolean;
+  highlightedStatus?: 'matched' | 'unmatched' | 'skipped';
   showTrailingSpace?: boolean;
 }
 
 const StoryWord = ({
   word,
-  highlighted = false,
+  highlightedStatus = 'unmatched',
   showTrailingSpace = false,
 }: StoryWordProps) => {
+  const getHighlightedStatusClass = (
+    status: StoryWordProps['highlightedStatus'],
+  ) => {
+    switch (status) {
+      case 'matched':
+        return 'bg-(--color-mint)';
+      case 'unmatched':
+        return '';
+      case 'skipped':
+        return 'bg-(--color-mint)';
+      default:
+        return '';
+    }
+  };
+
   return (
-    <span className={highlighted ? 'text-fuchsia-500' : undefined}>
+    <span className={getHighlightedStatusClass(highlightedStatus)}>
       {word}
       {showTrailingSpace && ' '}
     </span>
   );
 };
 
-export default StoryWord;
+export default memo(StoryWord);
