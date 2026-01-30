@@ -25,8 +25,16 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${lexend.variable} ${nunito.variable} antialiased`}>
-        <header className="text-3xl font-semibold text-black dark:text-zinc-50 bg-zinc-50 fixed">
-          <h1 className="p-6 font-nunito font-black">Word Sprout</h1>
+        <header className="flex items-center text-3xl font-semibold text-black dark:text-zinc-50 bg-zinc-50 fixed">
+          <div className="flex items-center ml-6">
+            <object
+              type="image/svg+xml"
+              data="/word-sprout-logo.svg"
+              aria-label="Word Sprout logo"
+              style={{ width: 40, height: 40 }}
+            />
+            <h1 className="p-6 pl-3 font-nunito font-black">Word Sprout</h1>
+          </div>
         </header>
         {children}
       </body>
