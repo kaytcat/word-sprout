@@ -16,11 +16,11 @@ const StoryWord = ({
   ) => {
     switch (status) {
       case 'matched':
-        return 'text-green-500';
+        return 'bg-(--color-mint)';
       case 'unmatched':
-        return 'text-zinc-700';
+        return '';
       case 'skipped':
-        return 'text-green-800';
+        return 'bg-(--color-mint)';
       default:
         return '';
     }

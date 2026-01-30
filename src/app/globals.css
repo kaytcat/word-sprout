@@ -3,6 +3,8 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --color-mint: #d0e9e2;
+  --color-custard: #ffe288;
 }
 
 @theme inline {

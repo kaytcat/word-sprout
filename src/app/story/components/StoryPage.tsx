@@ -4,6 +4,7 @@ import classNames from 'classnames';
 
 import useSpeechToText from '../hooks/useSpeechToText';
 import StoryWord from './StoryWord';
+import StoryAnimation from './StoryAnimation';
 import styles from './index.module.css';
 
 interface StoryPageProps {
@@ -72,11 +73,6 @@ const StoryPage = ({ text }: StoryPageProps) => {
       stopListening();
     }, 1000);
 
-    // timeoutSecond = setTimeout(() => {
-    //   setShouldAnimate(false);
-    //   // setIsListening(false);
-    // }, 5000);
-
     return () => {
       clearTimeout(timeoutFirst);
       clearTimeout(timeoutSecond);
@@ -85,13 +81,20 @@ const StoryPage = ({ text }: StoryPageProps) => {
 
   return (
     <div>
-      <p
-        className={classNames('text-6xl text-zinc-700 leading-none', {
-          [styles.animate]: shouldAnimate,
-        })}
-      >
-        {isListening && (
-          <>
+      {isListening && (
+        <>
+          <StoryAnimation
+            id="catAnimation"
+            name="I_see_a_cat"
+            label="Animated cat"
+            pauseAt={3000}
+            resume={allWordsRead}
+          />
+          <p
+            className={classNames('text-6xl text-zinc-700 leading-none', {
+              [styles.animate]: shouldAnimate,
+            })}
+          >
             {matchedWordsList.map(({ word, status }, index) => {
               return (
                 <StoryWord
@@ -102,9 +105,9 @@ const StoryPage = ({ text }: StoryPageProps) => {
                 />
               );
             })}
-          </>
-        )}
-      </p>
+          </p>
+        </>
+      )}
       {!isListening && (
         <button
           type="button"

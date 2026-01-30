@@ -13,3 +13,14 @@
     transform: scale(1.02, 1.2);
   }
 }
+
+.animationContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.animationContainer object {
+  max-height: 500px;
+}
