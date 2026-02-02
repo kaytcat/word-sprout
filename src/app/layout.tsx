@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Lexend, Nunito } from 'next/font/google';
-import './globals.css';
+import '../styles/globals.css';
+import Logo from '@/components/Logo';
 
 const lexend = Lexend({
   variable: '--font-lexend',
@@ -23,20 +25,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${lexend.variable} ${nunito.variable} antialiased`}>
-        <header className="flex items-center text-3xl font-semibold text-black dark:text-zinc-50 bg-zinc-50 fixed">
-          <div className="flex items-center ml-6">
-            <object
-              type="image/svg+xml"
-              data="/word-sprout-logo.svg"
-              aria-label="Word Sprout logo"
-              style={{ width: 40, height: 40 }}
-            />
-            <h1 className="p-6 pl-3 font-nunito font-black">Word Sprout</h1>
+    <html
+      lang="en"
+      className={`${lexend.variable} ${nunito.variable} antialiased`}
+    >
+      <body>
+        <header className="sticky top-0 z-50 flex w-full flex-col items-center justify-between transition-all border-muted/25 bg-background/75 backdrop-blur-xl duration-300">
+          <div className="px-6  flex  w-full items-center justify-between">
+            <Logo />
+            <nav className="text-base">
+              <Link
+                className="bg-(--color-secondary) duration-300 transition-colors px-4 py-2 rounded-xl font-semibold hover:bg-(--accent-secondary-hover)"
+                href="/stories"
+              >
+                Stories
+              </Link>
+            </nav>
           </div>
         </header>
-        {children}
+        <main>{children}</main>
       </body>
     </html>
   );

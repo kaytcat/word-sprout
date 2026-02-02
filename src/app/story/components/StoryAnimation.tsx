@@ -5,7 +5,7 @@ interface StoryAnimationProps {
   id: string;
   name: string;
   label: string;
-  pauseAt: number;
+  pauseAt?: number;
   resume?: boolean;
 }
 

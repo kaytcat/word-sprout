@@ -1,0 +1,21 @@
+:root {
+  --bg-default: var(--cream-1);
+  --bg-secondary: var(--cream-2);
+
+  --text-primary: var(--gray-9);
+  --text-secondary: var(--gray-7);
+
+  --border-subtle: var(--gray-3);
+
+  --accent-primary: var(--primary-4);
+  --accent-primary-hover: var(--primary-6);
+
+  --accent-secondary: var(--secondary-4);
+  --accent-secondary-hover: var(--secondary-2);
+
+  --color-primary: var(--primary-4);
+  --color-secondary: var(--secondary-3);
+  --color-success: var(--success-4);
+  --color-warning: var(--warning-4);
+  --color-danger: var(--danger-4);
+}

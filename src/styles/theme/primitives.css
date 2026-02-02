@@ -1,0 +1,27 @@
+:root {
+  /* Hues */
+  --h-primary: 177;
+  --h-secondary: 91.32;
+  --h-success: 145;
+  --h-warning: 85;
+  --h-danger: 25;
+  --h-neutral: 0;
+  --h-warm: 67;
+
+  /* Lightness ramp */
+  --l-1: 0.99;
+  --l-2: 0.97;
+  --l-3: 0.9223;
+  --l-4: 0.86;
+  --l-5: 0.76;
+  --l-6: 0.64;
+  --l-7: 0.48;
+  --l-8: 0.36;
+  --l-9: 0.24;
+
+  /* Chroma */
+  --c-neutral: 0.01;
+  --c-warm: 0.0034;
+  --c-ui: 0.08;
+  --c-accent: 0.14;
+}

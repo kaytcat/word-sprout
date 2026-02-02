@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+@import './theme.css';
+
+html {
+  --font-heading: var(--font-nunito);
+  --font-body: var(--font-lexend);
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+}
+
+body {
+  background: var(--bg-default);
+  color: var(--text-primary);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+svg {
+  pointer-events: all;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), system-ui, sans-serif;
+}

@@ -1,0 +1,22 @@
+:root {
+  /* Neutrals */
+  --gray-1: oklch(var(--l-1) var(--c-neutral) var(--h-neutral));
+  --gray-2: oklch(var(--l-2) var(--c-neutral) var(--h-neutral));
+  --gray-3: oklch(var(--l-3) var(--c-neutral) var(--h-neutral));
+  --gray-7: oklch(var(--l-7) var(--c-neutral) var(--h-neutral));
+  --gray-9: oklch(var(--l-9) var(--c-neutral) var(--h-neutral));
+  --cream-1: oklch(var(--l-1) var(--c-warm) var(--h-warm));
+  --cream-2: oklch(var(--l-2) var(--c-warm) var(--h-warm));
+
+  /* Primary */
+  --primary-2: oklch(var(--l-2) var(--c-ui) var(--h-primary));
+  --primary-4: oklch(var(--l-4) var(--c-accent) var(--h-primary));
+  --primary-6: oklch(var(--l-6) var(--c-accent) var(--h-primary));
+
+  /* Secondary */
+  --secondary-1: oklch(var(--l-1) var(--c-ui) var(--h-secondary));
+  --secondary-2: oklch(var(--l-2) var(--c-ui) var(--h-secondary));
+  --secondary-3: oklch(var(--l-3) var(--c-ui) var(--h-secondary));
+  --secondary-4: oklch(var(--l-4) var(--c-ui) var(--h-secondary));
+  --secondary-6: oklch(var(--l-6) var(--c-ui) var(--h-secondary));
+}

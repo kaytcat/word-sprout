@@ -11,6 +11,7 @@ declare global {
     play(): void;
     currentTime: number;
     pause(): void;
+    stop(): void;
     restart(): void;
     seek(ms: number): void;
     reverse(): void;
