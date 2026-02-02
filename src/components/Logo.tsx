@@ -16,7 +16,7 @@ const Logo = () => {
   return (
     <Link
       href="/"
-      className="focus:outline-2 focus:var(--color-primary) cursor-pointer"
+      className="focus-visible:outline-2 focus-visible:var(--color-primary) cursor-pointer"
     >
       <div className="flex align-middle items-center cursor-pointer">
         <AnimationSvg
@@ -25,7 +25,9 @@ const Logo = () => {
           styles={{ width: 40, height: 40 }}
           label="Word Sprout Logo"
         />
-        <h1 className="p-6 pl-3 font-black focus:outline-2">Word Sprout</h1>
+        <h1 className="pl-2 text-2xl font-black focus:outline-2">
+          Word Sprout
+        </h1>
       </div>
     </Link>
   );

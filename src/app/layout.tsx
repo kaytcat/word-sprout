@@ -30,12 +30,12 @@ export default function RootLayout({
       className={`${lexend.variable} ${nunito.variable} antialiased`}
     >
       <body>
-        <header className="sticky top-0 z-50 flex w-full flex-col items-center justify-between transition-all border-muted/25 bg-background/75 backdrop-blur-xl duration-300">
-          <div className="px-6  flex  w-full items-center justify-between">
+        <header className="sticky py-4 top-0 z-50 flex w-full items-center justify-between transition-all border-muted/25 bg-background/75 backdrop-blur-xl duration-300">
+          <div className="px-6 flex w-full items-center justify-between">
             <Logo />
             <nav className="text-base">
               <Link
-                className="bg-(--color-secondary) duration-300 transition-colors px-4 py-2 rounded-xl font-semibold hover:bg-(--accent-secondary-hover)"
+                className="bg-(--color-secondary) duration-300 transition-colors px-4 py-2 text-size- rounded-xl font-semibold hover:bg-(--accent-secondary-hover)"
                 href="/stories"
               >
                 Stories
