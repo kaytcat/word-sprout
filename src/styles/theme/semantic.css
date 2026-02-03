@@ -1,6 +1,7 @@
 :root {
   --bg-default: var(--cream-1);
   --bg-secondary: var(--cream-2);
+  --bg-warm: var(--warm-cream-1);
 
   --text-primary: var(--gray-9);
   --text-secondary: var(--gray-7);

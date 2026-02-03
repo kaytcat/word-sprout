@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -7,7 +9,7 @@ interface UseSvgatorAnimationProps {
   reset?: boolean;
   resume?: boolean;
   animateOn?: 'hover' | 'click' | 'load';
-  onClick: string;
+  onClick?: string;
 }
 
 const useSvgatorAnimation = ({

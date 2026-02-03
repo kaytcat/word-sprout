@@ -1,20 +1,38 @@
-import Image from 'next/image';
-
+'use client';
 import Link from 'next/link';
+import AnimationSvg from '@/components/AnimationSvg';
+import useSvgatorAnimation from './hooks/useSvgatorAnimation';
 
 export default function Home() {
+  const id = 'word-sprout-hero';
+
+  useSvgatorAnimation({
+    id,
+    animateOn: 'load',
+  });
+
   return (
     <>
-      <section className="flex w-full flex-col items-center justify-center gap-5 py-[20vh] relative mb-8 min-h-[90vh] overflow-hidden px-6 pb-[24vh] md:mb-8 2xl:py-48 2xl:pb-52">
-        <h1 className="text-4xl font-extrabold font-nunito">
-          Helping your child read, word for word
+      <section className="flex flex-col items-center justify-center gap-5 mx-auto max-w-9/12 min-h-[90vh]">
+        <h1 className="text-5xl font-extrabold text-center font-nunito">
+          Helping your child read, <br />
+          word for word
         </h1>
+        <div className="bg-(--bg-warm) rounded-[5rem] px-5">
+          <AnimationSvg
+            id={id}
+            label="Word sprout hero"
+            name="hero"
+            styles={{ width: '100%', height: '45vh' }}
+          />
+        </div>
+
         <p className="text-lg font-lexend">
-          Interactive stories designed to help your child grow into a confident
-          reader.
+          Interactive stories designed to help your <br />
+          child grow into a confident reader.
         </p>
         <Link
-          className="bg-(--color-secondary) duration-300 transition-colors px-6 py-4 text-size rounded-3xl font-semibold hover:bg-(--accent-secondary-hover)"
+          className="bg-(--color-secondary) duration-300 transition-colors px-6 py-2 text-size rounded-3xl font-semibold hover:bg-(--accent-secondary-hover)"
           href="/stories"
         >
           Browse Stories

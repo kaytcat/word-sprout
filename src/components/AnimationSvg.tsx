@@ -2,7 +2,7 @@ interface AnimationSvgProps {
   id: string;
   name: string;
   label: string;
-  styles: React.CSSProperties;
+  styles?: React.CSSProperties;
 }
 
 const AnimationSvg = ({ id, name, label, styles }: AnimationSvgProps) => {

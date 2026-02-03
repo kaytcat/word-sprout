@@ -7,6 +7,9 @@
   --gray-9: oklch(var(--l-9) var(--c-neutral) var(--h-neutral));
   --cream-1: oklch(var(--l-1) var(--c-warm) var(--h-warm));
   --cream-2: oklch(var(--l-2) var(--c-warm) var(--h-warm));
+  --warm-cream-1: oklch(
+    var(--l-2) var(--c-extra-warm) var(--h-extra-warm) / 60%
+  );
 
   /* Primary */
   --primary-2: oklch(var(--l-2) var(--c-ui) var(--h-primary));
