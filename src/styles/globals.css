@@ -12,7 +12,7 @@ html {
 }
 
 body {
-  background: var(--bg-default);
+  background: white;
   color: var(--text-primary);
   font-family: var(--font-body), system-ui, sans-serif;
 }
