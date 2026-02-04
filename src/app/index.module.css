@@ -1,0 +1,10 @@
+.wave {
+  /* filter: drop-shadow(rgba(0, 0, 0, 0.05) 0px 2px 2px); */
+  width: 100%;
+}
+
+.link:hover,
+.link:active {
+  padding-bottom: 2px;
+  border-bottom: 3px solid var(--btn-primary-bg-hover);
+}

@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import AnimationSvg from '@/components/AnimationSvg';
 import useSvgatorAnimation from './hooks/useSvgatorAnimation';
+import SectionDivider from '@/components/layout/SectionDivider';
 
 export default function Home() {
   const id = 'word-sprout-hero';
@@ -32,13 +33,15 @@ export default function Home() {
           child grow into a confident reader.
         </p>
         <Link
-          className="bg-(--color-secondary) duration-300 transition-colors px-6 py-2 text-size rounded-3xl font-semibold hover:bg-(--accent-secondary-hover)"
+          className="bg-(--btn-secondary-bg) duration-200 transition-colors px-6 py-2 text-size rounded-3xl font-semibold hover:bg-(--btn-secondary-bg-hover)"
           href="/stories"
         >
           Browse Stories
         </Link>
       </section>
-      <section></section>
+
+      <SectionDivider type="dark" />
+      <section className="bg-(--bg-warm) px-8 pb-16"></section>
     </>
   );
 }

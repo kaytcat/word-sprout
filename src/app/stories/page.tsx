@@ -1,28 +1,39 @@
+'use client';
+
 import Link from 'next/link';
 
-import SectionDivider from '@/components/layout/SectionDivider';
+import AnimationSvg from '@/components/AnimationSvg';
+import useSvgatorAnimation from '@/app/hooks/useSvgatorAnimation';
 
 export default function Stories() {
+  const id = 'surprise-hat-cover';
+
+  useSvgatorAnimation({
+    id,
+    animateOn: 'hover',
+    onClick: '/story',
+  });
   return (
     <div className="relative">
-      <section className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
+      <section className="p-6 text-center flex w-full items-center justify-center">
         <div className="text-center">
           <h1 className="text-4xl font-bold font-display">Stories</h1>
           <p className="mt-4 text-lg">Explore our collection of stories.</p>
         </div>
       </section>
-      <SectionDivider type="dark" />
-      <section className="bg-(--bg-secondary) px-8 pb-16">
-        <div className="grid grid-cols-2 gap-4 content-center justify-center">
-          <div className="shadow-md bg-(--bg-default) rounded-xl p-4 flex flex-col items-center hover:shadow-lg duration-300 transition-shadow">
-            <Link href="/story">
-              <object
-                type="image/svg+xml"
-                data="/Cat_and_boy_cover.svg"
-                aria-label="Word Sprout logo"
-                style={{ width: '100%', height: '100%' }}
+      <section className="px-8 py-16">
+        <div className="grid grid-cols-3 gap-4 content-center justify-center">
+          <div className="bg-white shadow-md rounded-xl  flex flex-col items-center hover:shadow-lg duration-300 transition-shadow">
+            <div className="w-full">
+              <AnimationSvg
+                id={id}
+                name="surprise-hat-cover"
+                label="Surprise hat story cover"
+                styles={{ width: '100%', height: '100%' }}
               />
-              <h2>The cat and the boy</h2>
+            </div>
+            <Link href="/story" className="p-6 w-full bg-(--color-primary)">
+              <h2 className="text-2xl font-nunito font-bold">Surprise Hat</h2>
             </Link>
           </div>
         </div>

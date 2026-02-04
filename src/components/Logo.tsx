@@ -14,10 +14,7 @@ const Logo = () => {
   });
 
   return (
-    <Link
-      href="/"
-      className="focus-visible:outline-2 focus-visible:var(--color-primary) cursor-pointer"
-    >
+    <Link href="/" className="focus-visible:outline-2 cursor-pointer">
       <div className="flex align-middle items-center cursor-pointer">
         <AnimationSvg
           id={id}
