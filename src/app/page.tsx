@@ -3,6 +3,7 @@ import Link from 'next/link';
 import AnimationSvg from '@/components/AnimationSvg';
 import useSvgatorAnimation from './hooks/useSvgatorAnimation';
 import SectionDivider from '@/components/layout/SectionDivider';
+import LinkButton from '@/components/LinkButton';
 
 export default function Home() {
   const id = 'word-sprout-hero';
@@ -32,12 +33,7 @@ export default function Home() {
           Interactive stories designed to help your <br />
           child grow into a confident reader.
         </p>
-        <Link
-          className="bg-(--btn-secondary-bg) duration-200 transition-colors px-6 py-2 text-size rounded-3xl font-semibold hover:bg-(--btn-secondary-bg-hover)"
-          href="/stories"
-        >
-          Browse Stories
-        </Link>
+        <LinkButton href="/stories" value="Browse Stories" />
       </section>
 
       <SectionDivider type="dark" />

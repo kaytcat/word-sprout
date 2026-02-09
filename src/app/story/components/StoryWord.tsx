@@ -1,4 +1,7 @@
 import { memo } from 'react';
+import classNames from 'classnames';
+
+import styles from './index.module.css';
 
 interface StoryWordProps {
   word: string;
@@ -16,19 +19,23 @@ const StoryWord = ({
   ) => {
     switch (status) {
       case 'matched':
-        return 'bg-(--color-mint)';
+        return styles.highlighted;
       case 'unmatched':
         return '';
       case 'skipped':
-        return 'bg-(--color-mint)';
+        return styles.highlighted;
       default:
         return '';
     }
   };
 
   return (
-    <span className={getHighlightedStatusClass(highlightedStatus)}>
-      {word}
+    <span>
+      <span
+        className={classNames(getHighlightedStatusClass(highlightedStatus))}
+      >
+        {word}
+      </span>
       {showTrailingSpace && ' '}
     </span>
   );

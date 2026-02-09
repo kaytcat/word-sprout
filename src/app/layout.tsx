@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Lexend, Nunito } from 'next/font/google';
 import '../styles/globals.css';
-import Logo from '@/components/Logo';
+// import Logo from '@/components/layout/Logo';
 import Image from 'next/image';
 
 import styles from './index.module.css';
@@ -35,7 +35,7 @@ export default function RootLayout({
       <body>
         <header className="sticky top-0 z-50 w-full items-center">
           <div className="px-6 pt-4 flex w-full items-center justify-between">
-            <Logo />
+            {/* <Logo /> */}
             <nav className="text-base">
               <Link className={styles.link} href="/stories">
                 Stories

@@ -3,6 +3,7 @@ import { useRef, useEffect, useState } from 'react';
 interface useSpeechToTextReturn {
   startListening: () => void;
   stopListening: () => void;
+  resetSpokenText: () => void;
   spokenText: string[];
 }
 
@@ -13,6 +14,10 @@ const useSpeechToText = (): useSpeechToTextReturn => {
   const workletRef = useRef<AudioWorkletNode | null>(null);
   const socketRef = useRef<WebSocket | null>(null);
   const [spokenText, setSpokenText] = useState<string[]>([]);
+
+  const resetSpokenText = () => {
+    setSpokenText([]);
+  };
 
   const startListening = async () => {
     if (audioContextRef.current?.state === 'running') return;
@@ -120,6 +125,7 @@ const useSpeechToText = (): useSpeechToTextReturn => {
   };
 
   const stopListening = async () => {
+    setSpokenText([]);
     // Tell server audio is finished
     if (socketRef.current?.readyState === WebSocket.OPEN) {
       socketRef.current.send(JSON.stringify({ type: 'endOfStream' }));
@@ -128,7 +134,6 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     // Stop audio
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
-
     // Clean up AudioWorklet
     sourceRef.current?.disconnect();
     workletRef.current?.port.postMessage({ type: 'stop' });
@@ -136,7 +141,8 @@ const useSpeechToText = (): useSpeechToTextReturn => {
 
     // Suspend audio context
     if (audioContextRef.current?.state === 'running') {
-      await audioContextRef.current.suspend();
+      await audioContextRef.current.close(); // 🔥 THIS is the key
+      audioContextRef.current = null;
     }
 
     // Close socket if you want
@@ -146,11 +152,10 @@ const useSpeechToText = (): useSpeechToTextReturn => {
   useEffect(() => {
     return () => {
       stopListening();
-      audioContextRef.current?.close();
     };
   }, []);
 
-  return { startListening, stopListening, spokenText };
+  return { startListening, stopListening, spokenText, resetSpokenText };
 };
 
 export default useSpeechToText;

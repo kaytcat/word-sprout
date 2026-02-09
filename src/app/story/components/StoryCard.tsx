@@ -4,7 +4,7 @@ interface StoryCardProps {
 
 const StoryCard = ({ children }: StoryCardProps) => {
   return (
-    <div className="flex w-full max-w-4xl flex-col items-center justify-between py-28 px-16 bg-white rounded-lg shadow-md dark:bg-black">
+    <div className="relative flex w-full h-[70vh] max-w-9/12 flex-col items-center p-16 bg-white rounded-lg shadow-md overflow-hidden">
       {children}
     </div>
   );

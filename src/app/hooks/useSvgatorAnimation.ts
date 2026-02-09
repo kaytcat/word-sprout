@@ -7,18 +7,18 @@ interface UseSvgatorAnimationProps {
   id: string;
   pauseAt?: number;
   reset?: boolean;
-  resume?: boolean;
   animateOn?: 'hover' | 'click' | 'load';
   onClick?: string;
+  resume?: boolean;
 }
 
 const useSvgatorAnimation = ({
   id,
   animateOn,
   pauseAt,
-  resume = false,
   // Passses a route to be used
   onClick,
+  resume,
 }: UseSvgatorAnimationProps) => {
   const router = useRouter();
   const playerRef = useRef<SvgatorPlayer | null>(null);

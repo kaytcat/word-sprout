@@ -7,7 +7,7 @@ interface AnimationSvgProps {
 
 const AnimationSvg = ({ id, name, label, styles }: AnimationSvgProps) => {
   return (
-    <div className="relative">
+    <div className="relative flex-1 min-h-0">
       <object
         id={id}
         type="image/svg+xml"

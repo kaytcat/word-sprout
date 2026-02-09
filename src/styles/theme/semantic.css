@@ -8,11 +8,11 @@
 
   --border-subtle: var(--gray-3);
 
-  /* --accent-primary: var(--brand-1-2);
+  --accent-primary: var(--brand-1-4);
   --accent-primary-hover: var(--brand-1-3);
 
   --accent-secondary: var(--brand-2-2);
-  --accent-secondary-hover: var(--brand-2-3); */
+  --accent-secondary-hover: var(--brand-2-3);
 
   --color-primary: var(--brand-1-4);
   --color-primary-hover: var(--brand-1-5);
