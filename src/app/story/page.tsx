@@ -38,10 +38,17 @@ const MOCK_DATA_STORY = {
     },
     {
       page: 3,
-      text: 'Poop',
-      imageSrc: 'cat-on-the-hat',
-      imageLabel: 'The cat is on a hat',
-      pauseAt: 3000,
+      text: 'The cat is on my hat',
+      imageSrc: 'cat-on-my-hat',
+      imageLabel: 'The cat is on my hat',
+      pauseAt: 1500,
+    },
+    {
+      page: 4,
+      text: 'I can not see!',
+      imageSrc: 'cat-on-my-hat',
+      imageLabel: 'I can not see!',
+      pauseAt: 1500,
     },
   ],
 };
