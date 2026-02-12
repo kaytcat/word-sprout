@@ -5,7 +5,7 @@ export function useMicrophoneVisualizer(analyser: AnalyserNode | null) {
 
   const animationRef = useRef<number | null>(null);
   const lastUpdateRef = useRef(0);
-  const UPDATE_INTERVAL = 33; // ms → 20fps
+  const UPDATE_INTERVAL = 80; // ~12.5fps
 
   useEffect(() => {
     if (!analyser) return;
@@ -33,6 +33,7 @@ export function useMicrophoneVisualizer(analyser: AnalyserNode | null) {
       const normalizedVolume = Math.min(rms * 2.5, 1);
       // Apply a slight boost to the volume - * 4 is the gain
       const boosted = Math.min(1, Math.pow(normalizedVolume * 5, 0.7));
+
       setLevel(boosted);
       // setLevel(normalizedVolume);
     };

@@ -65,7 +65,6 @@ const StoryPage = ({ pages }: StoryPageProps) => {
     startedRef.current = true;
     startListening();
   }, []);
-
   const getPageAnimation = (
     prevAnimations: PageAnimationState,
     reverseAnimation: boolean,
@@ -168,7 +167,7 @@ const StoryPage = ({ pages }: StoryPageProps) => {
           />
         </div>
         <div className="absolute bottom-18 left-0 w-full">
-          <BarVisualization level={level} />
+          <BarVisualization level={isListening ? level : 0} />
         </div>
       </StoryCard>
       <nav className="flex mb-8 justify-between whitespace-nowrap gap-5 w-full z10 left-0 py-5 text-2xl">
