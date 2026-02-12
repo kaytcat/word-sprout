@@ -1,0 +1,23 @@
+.button {
+  border-radius: 20px;
+  border: 1px solid var(--btn-neutral-border);
+  cursor: pointer;
+  transition:
+    filter 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+  text-align: center;
+  color: var(--btn-neutral-text);
+  font-weight: 500;
+  background: var(--btn-neutral-bg);
+  filter: drop-shadow(0 5px 0 var(--btn-neutral-shadow));
+}
+
+.button:hover {
+  background-color: var(--neutral-warm-2);
+  filter: drop-shadow(-1px 2px 0 var(--btn-neutral-shadow));
+}
+
+.button:active {
+  filter: drop-shadow(0px 0px 0 var(--btn-neutral-shadow));
+}

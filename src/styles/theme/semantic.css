@@ -6,7 +6,7 @@
   --text-primary: var(--gray-9);
   --text-secondary: var(--gray-7);
 
-  --border-subtle: var(--gray-3);
+  --border-subtle: var(--neutral-warm-4);
 
   --accent-primary: var(--brand-1-4);
   --accent-primary-hover: var(--brand-1-3);
@@ -23,10 +23,15 @@
   --color-tertiary: var(--brand-3-3);
   --color-tertiary-hover: var(--brand-3-4);
 
-  /* Primary actions */
-  --btn-primary-bg: var(--color-primary);
-  --btn-primary-bg-hover: var(--color-primary-hover);
+  /** Button styles */
+  --btn-neutral-bg: var(--neutral-warm-1);
+  --btn-neutral-text: var(--neutral-warm-6);
+  --btn-neutral-border: var(--neutral-warm-4);
+  --btn-neutral-shadow: var(--neutral-warm-5);
 
-  --btn-secondary-bg: var(--color-secondary);
-  --btn-secondary-bg-hover: var(--color-secondary-hover);
+  --btn-primary-bg: var(--brand-1-4);
+  --btn-primary-shadow: var(--brand-1-5);
+
+  --btn-secondary-bg: var(--brand-2-4);
+  --btn-secondary-shadow: var(--brand-2-5);
 }

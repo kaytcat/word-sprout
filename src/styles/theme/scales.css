@@ -7,7 +7,13 @@
   --gray-9: oklch(var(--l-9) var(--c-neutral) var(--h-neutral));
   --cream-1: oklch(var(--l-1) var(--c-warm) var(--h-warm));
   --cream-2: oklch(var(--l-2) var(--c-warm) var(--h-warm));
-  --neutral-warm-1: oklch(var(--l-2) var(--c-neutral-warm) var(--h-warm));
+  --neutral-warm-1: oklch(var(--l-1) var(--c-neutral-warm) var(--h-warm));
+  --neutral-warm-2: oklch(var(--l-2) var(--c-neutral-warm) var(--h-warm));
+  --neutral-warm-3: oklch(var(--l-3) var(--c-neutral-warm) var(--h-warm));
+  --neutral-warm-4: oklch(var(--l-4) var(--c-neutral-warm) var(--h-warm));
+  --neutral-warm-5: oklch(var(--l-5) var(--c-neutral-warm) var(--h-warm));
+  --neutral-warm-6: oklch(var(--l-6) var(--c-neutral-warm) var(--h-warm));
+  --neutral-warm-7: oklch(var(--l-7) var(--c-neutral-warm) var(--h-warm));
   --warm-cream-1: oklch(
     var(--l-2) var(--c-extra-warm) var(--h-extra-warm) / 60%
   );

@@ -88,7 +88,7 @@ const Page = ({
       />
       <p
         className={classNames(
-          'shrink-0 m-0 text-6xl text-zinc-700 leading-none',
+          'shrink-0 m-0 text-6xl text-zinc-700 leading-none text-center',
           {
             [styles.animate]: false,
           },
