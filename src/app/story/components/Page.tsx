@@ -6,7 +6,7 @@ import AnimationSvg from '@/components/AnimationSvg';
 import styles from './index.module.css';
 
 import { StoryProps, MatchedWordsProps } from '../types';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 const Page = ({
   active,
@@ -19,6 +19,7 @@ const Page = ({
   page: StoryProps;
   onAllWordsRead: () => void;
 }) => {
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { text, imageSrc, imageLabel, pauseAt } = page;
   const arrayOfText = text.split(' ');
   const listOfWords = text
@@ -56,17 +57,19 @@ const Page = ({
   );
 
   useEffect(() => {
-    let timeout: NodeJS.Timeout | null;
+    if (!timeoutRef.current) {
+      if (allWordsRead && active) {
+        timeoutRef.current = setTimeout(() => {
+          onAllWordsRead();
 
-    if (allWordsRead && active) {
-      timeout = setTimeout(() => {
-        onAllWordsRead();
-      }, 3000);
+          timeoutRef.current = null;
+        }, 2000);
+      }
     }
 
     return () => {
-      if (timeout) {
-        clearTimeout(timeout);
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
       }
     };
   }, [allWordsRead, onAllWordsRead, active]);

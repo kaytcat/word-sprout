@@ -3,7 +3,7 @@ import { useEffect, useState, useRef } from 'react';
 import classNames from 'classnames';
 
 import useSpeechToText from '../hooks/useSpeechToText';
-import { useMicrophoneVisualizer } from '../hooks/useMicrophoneVisualizer';
+
 import Page from './Page';
 import BarVisualization from './BarVisualization';
 import ControlButton from '@/components/ControlButton/ControlButton';
@@ -59,7 +59,6 @@ const StoryPage = ({ pages }: StoryPageProps) => {
     analyser,
     isListening,
   } = useSpeechToText();
-  const level = useMicrophoneVisualizer(analyser);
   useEffect(() => {
     if (startedRef.current) return;
     startedRef.current = true;
@@ -167,7 +166,7 @@ const StoryPage = ({ pages }: StoryPageProps) => {
           />
         </div>
         <div className="absolute bottom-18 left-0 w-full">
-          <BarVisualization level={isListening ? level : 0} />
+          <BarVisualization analyser={analyser} isListening={isListening} />
         </div>
       </StoryCard>
       <nav className="flex mb-8 justify-between whitespace-nowrap gap-5 w-full z10 left-0 py-5 text-2xl">
