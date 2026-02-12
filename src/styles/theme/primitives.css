@@ -1,0 +1,40 @@
+:root {
+  --h-brand-1: 123.15; /* Sprout */
+  --c-brand-1: 0.0428;
+
+  --h-brand-2: 91.55; /* Lemon */
+  --c-brand-2: 0.0895;
+
+  --h-brand-3: 330; /* Teal */
+  --c-brand-3: 0.11;
+
+  /* Hues */
+  --h-primary: 118.89;
+  --h-secondary: 91.55;
+  --h-tertiary: 91.95;
+  --h-success: 145;
+  --h-warning: 85;
+  --h-danger: 25;
+  --h-neutral: 0;
+  --h-warm: 75;
+  --h-extra-warm: 86.42;
+
+  /* Lightness ramp */
+  --l-1: 0.99;
+  --l-2: 0.97;
+  --l-3: 0.9384;
+  --l-4: 0.92;
+  --l-5: 0.87;
+  --l-6: 0.64;
+  --l-7: 0.48;
+  --l-8: 0.36;
+  --l-9: 0.24;
+
+  /* Chroma */
+  --c-neutral: 0.01;
+  --c-neutral-warm: 0.0062;
+  --c-warm: 0.0034;
+  --c-extra-warm: 0.0155;
+  --c-ui: 0.0895;
+  --c-accent: 0.1211;
+}

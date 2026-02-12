@@ -1,9 +1,13 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState, useCallback } from 'react';
+import mergeOverlap from '../utils/mergeOverlaps';
 
 interface useSpeechToTextReturn {
+  analyser: AnalyserNode | null;
   startListening: () => void;
-  stopListening: () => void;
+  forceStopListening: () => void;
+  resetSpokenText: () => void;
   spokenText: string[];
+  isListening: boolean;
 }
 
 const useSpeechToText = (): useSpeechToTextReturn => {
@@ -12,9 +16,18 @@ const useSpeechToText = (): useSpeechToTextReturn => {
   const sourceRef = useRef<MediaStreamAudioSourceNode | null>(null);
   const workletRef = useRef<AudioWorkletNode | null>(null);
   const socketRef = useRef<WebSocket | null>(null);
+
+  const [isListening, setIsListening] = useState(true);
+  const [analyser, setAnalyser] = useState<AnalyserNode | null>(null);
   const [spokenText, setSpokenText] = useState<string[]>([]);
 
-  const startListening = async () => {
+  const resetSpokenText = () => {
+    setSpokenText([]);
+  };
+
+  const startListening = useCallback(async () => {
+    setIsListening(true);
+
     if (audioContextRef.current?.state === 'running') return;
     if (socketRef.current?.readyState === WebSocket.OPEN) return;
 
@@ -42,12 +55,17 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     // Create the worklet node
     const worklet = new AudioWorkletNode(audioContext, 'pcm-processor');
     workletRef.current = worklet;
-    // worklet.connect(audioContext.destination);
 
-    // Creates a new audio source node object which can be used by the AudioWorklets
-    // to process to PCM format
+    // Creates a new audio source node object which can be used by the AudioWorklets to process to PCM format
     const source = audioContext.createMediaStreamSource(stream);
     sourceRef.current = source;
+
+    // Setup analyser node
+    const analyserNode = audioContext.createAnalyser();
+    analyserNode.fftSize = 1024;
+    analyserNode.smoothingTimeConstant = 0.8;
+    source.connect(analyserNode);
+    setAnalyser(analyserNode);
 
     source.connect(worklet);
 
@@ -75,29 +93,6 @@ const useSpeechToText = (): useSpeechToTextReturn => {
       };
     };
 
-    function mergeOverlap(prev: string[], next: string[]): string[] {
-      if (!prev.length) return next;
-      if (!next.length) return prev;
-
-      const prevWords = prev;
-      const nextWords = next;
-
-      const maxOverlap = Math.min(prevWords.length, nextWords.length);
-
-      for (let overlap = maxOverlap; overlap > 0; overlap--) {
-        const prevSlice = prevWords.slice(-overlap).join(' ');
-        const nextSlice = nextWords.slice(0, overlap).join(' ');
-
-        if (prevSlice === nextSlice) {
-          return prevWords
-            .slice(0, prevWords.length - overlap)
-            .concat(nextWords);
-        }
-      }
-
-      return [...prev, ...next];
-    }
-
     // Handle messages from server
     ws.onmessage = (event: MessageEvent) => {
       const { type, text } = JSON.parse(event.data);
@@ -117,9 +112,11 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     };
 
     socketRef.current = ws;
-  };
+  }, []);
 
-  const stopListening = async () => {
+  const stopListening = useCallback(async () => {
+    setSpokenText([]);
+
     // Tell server audio is finished
     if (socketRef.current?.readyState === WebSocket.OPEN) {
       socketRef.current.send(JSON.stringify({ type: 'endOfStream' }));
@@ -128,7 +125,6 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     // Stop audio
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
-
     // Clean up AudioWorklet
     sourceRef.current?.disconnect();
     workletRef.current?.port.postMessage({ type: 'stop' });
@@ -136,21 +132,56 @@ const useSpeechToText = (): useSpeechToTextReturn => {
 
     // Suspend audio context
     if (audioContextRef.current?.state === 'running') {
-      await audioContextRef.current.suspend();
+      await audioContextRef.current.close(); // 🔥 THIS is the key
+      audioContextRef.current = null;
     }
 
     // Close socket if you want
     socketRef.current?.close();
+  }, []);
+
+  const forceStopListening = () => {
+    setIsListening(false);
+    stopListening();
   };
 
   useEffect(() => {
+    if (!isListening) return;
+    const pause = () => stopListening();
+
+    const resume = () => {
+      // Only resume if the tab is actually visible
+      if (!document.hidden) startListening();
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) pause();
+      else resume(); // tab became visible again
+    };
+
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('blur', pause);
+    window.addEventListener('focus', resume);
+    window.addEventListener('pagehide', pause);
+
     return () => {
       stopListening();
-      audioContextRef.current?.close();
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('blur', pause);
+      window.removeEventListener('focus', resume);
+      window.removeEventListener('pagehide', pause);
+      pause();
     };
-  }, []);
+  }, [startListening, stopListening, isListening]);
 
-  return { startListening, stopListening, spokenText };
+  return {
+    analyser,
+    startListening,
+    forceStopListening,
+    spokenText,
+    resetSpokenText,
+    isListening,
+  };
 };
 
 export default useSpeechToText;
