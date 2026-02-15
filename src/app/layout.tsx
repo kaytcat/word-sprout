@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { Lexend, Nunito } from 'next/font/google';
-import '../styles/globals.css';
-import Logo from '@/components/layout/Logo';
-import Image from 'next/image';
 
-import styles from './index.module.css';
+import Logo from '@/components/layout/Logo';
+import NavBar from '@/components/NavBar';
+
+import '../styles/globals.css';
 
 const lexend = Lexend({
   variable: '--font-lexend',
@@ -36,11 +35,7 @@ export default function RootLayout({
         <header className="sticky top-0 z-50 w-full items-center">
           <div className="px-6 pt-4 flex w-full items-center justify-between">
             <Logo />
-            <nav className="text-base">
-              <Link className={styles.link} href="/stories">
-                Stories
-              </Link>
-            </nav>
+            <NavBar />
           </div>
         </header>
 

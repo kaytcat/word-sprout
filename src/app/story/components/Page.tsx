@@ -2,8 +2,7 @@ import classNames from 'classnames';
 import useSvgatorAnimation from '@/app/hooks/useSvgatorAnimation';
 import StoryWord from './StoryWord';
 import AnimationSvg from '@/components/AnimationSvg';
-
-import styles from './index.module.css';
+import Success from './Success';
 
 import { StoryProps, MatchedWordsProps } from '../types';
 import { useEffect, useRef } from 'react';
@@ -20,7 +19,7 @@ const Page = ({
   onAllWordsRead: () => void;
 }) => {
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const { text, imageSrc, imageLabel, pauseAt } = page;
+  const { text, imageSrc, imageLabel, pauseAt, id } = page;
   const arrayOfText = text.split(' ');
   const listOfWords = text
     .replace('.', '')
@@ -83,20 +82,14 @@ const Page = ({
 
   return (
     <>
+      {active && <Success id={`success-${id}`} startAnimation={allWordsRead} />}
       <AnimationSvg
         id={imageSrc}
         name={imageSrc}
         label={imageLabel}
         styles={{ width: '100%', height: '100%' }}
       />
-      <p
-        className={classNames(
-          'shrink-0 m-0 text-6xl text-zinc-700 leading-none text-center',
-          {
-            [styles.animate]: false,
-          },
-        )}
-      >
+      <p className="shrink-0 m-0 text-6xl text-zinc-700 leading-none text-center">
         {matchedWordsList.map(({ word, status }, index) => {
           return (
             <StoryWord

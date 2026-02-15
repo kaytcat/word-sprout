@@ -59,11 +59,13 @@ const StoryPage = ({ pages }: StoryPageProps) => {
     analyser,
     isListening,
   } = useSpeechToText();
+
   useEffect(() => {
     if (startedRef.current) return;
     startedRef.current = true;
     startListening();
   }, []);
+
   const getPageAnimation = (
     prevAnimations: PageAnimationState,
     reverseAnimation: boolean,
@@ -194,7 +196,7 @@ const StoryPage = ({ pages }: StoryPageProps) => {
             }
           />
         </div>
-        <ControlButton onClick={handleNextPage} value="▶ Next" />
+        <ControlButton onClick={handleNextPage} value="Next ▶" />
       </nav>
     </>
   );

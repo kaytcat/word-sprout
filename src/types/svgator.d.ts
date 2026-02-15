@@ -8,6 +8,8 @@ declare global {
   }
 
   interface SvgatorPlayer {
+    destruct(): void;
+    hasEnded: boolean;
     play(): void;
     currentTime: number;
     pause(): void;
