@@ -75,7 +75,9 @@ const useSvgatorAnimation = ({
     };
 
     const handleOnClick = () => {
-      router.push(onClick);
+      if (onClick) {
+        router.push(onClick);
+      }
     };
 
     if (animateOn === 'hover') {
@@ -102,8 +104,11 @@ const useSvgatorAnimation = ({
 
       obj.removeEventListener('load', onLoad);
 
+      playerRef.current?.stop();
+
       const svgDoc = obj.contentDocument;
       const svg = svgDoc?.querySelector('svg');
+
       if (!svg) return;
 
       if (rafRef.current) {
@@ -119,6 +124,16 @@ const useSvgatorAnimation = ({
   useEffect(() => {
     if (resume) playerRef.current?.play();
   }, [resume]);
+
+  const animate = () => {
+    if (playerRef.current?.hasEnded) {
+      playerRef.current?.restart();
+    } else {
+      playerRef.current?.restart();
+    }
+  };
+
+  return { animate };
 };
 
 export default useSvgatorAnimation;

@@ -1,11 +1,4 @@
-'use client';
-
-import { useState } from 'react';
-import StoryCard from './components/StoryCard';
 import Story from './components/StoryPage';
-import AnimationSvg from '@/components/AnimationSvg';
-import Button from '@/components/ControlButton/ControlButton';
-import useSvgatorAnimation from '../hooks/useSvgatorAnimation';
 
 const MOCK_DATA_STORIES = [
   {
@@ -23,6 +16,7 @@ const MOCK_DATA_STORY = {
   level: 1,
   pages: [
     {
+      id: 'page-1',
       page: 1,
       text: 'I see a cat.',
       imageSrc: 'I-see-a-cat',
@@ -30,6 +24,7 @@ const MOCK_DATA_STORY = {
       pauseAt: 3000,
     },
     {
+      id: 'page-2',
       page: 2,
       text: 'The cat is on a hat.',
       imageSrc: 'cat-on-the-hat',
@@ -37,6 +32,7 @@ const MOCK_DATA_STORY = {
       pauseAt: 3000,
     },
     {
+      id: 'page-3',
       page: 3,
       text: 'The cat is on my hat.',
       imageSrc: 'cat-on-my-hat',
@@ -44,6 +40,7 @@ const MOCK_DATA_STORY = {
       pauseAt: 1500,
     },
     {
+      id: 'page-4',
       page: 4,
       text: 'I can not see',
       imageSrc: 'I-can-not-see',
@@ -54,16 +51,8 @@ const MOCK_DATA_STORY = {
 };
 
 export default function StoryPage() {
-  useSvgatorAnimation({
-    id: MOCK_DATA_STORIES[0].coverSrc,
-    animateOn: 'hover',
-  });
-
   return (
     <section className="flex flex-col align-center items-center justify-center mx-auto max-w-6/12">
-      {/* {!showCoverImage && (
-              <Button onClick={() => setCurrentPage(0)} value="◀ Back" />
-            )} */}
       <Story pages={MOCK_DATA_STORY.pages} />
     </section>
   );

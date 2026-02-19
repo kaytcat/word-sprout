@@ -1,24 +1,36 @@
+import { useEffect, useRef, memo } from 'react';
 import classNames from 'classnames';
+
 import useSvgatorAnimation from '@/app/hooks/useSvgatorAnimation';
-import StoryWord from './StoryWord';
+import { usePageStore } from '@/app/providers/pages-store-provider';
 import AnimationSvg from '@/components/AnimationSvg';
+import StoryWord from './StoryWord';
+
+import { StoryProps, MatchedWordsProps } from '../types';
 
 import styles from './index.module.css';
 
-import { StoryProps, MatchedWordsProps } from '../types';
-import { useEffect } from 'react';
-
 const Page = ({
-  active,
   spokenText,
   page,
   onAllWordsRead,
+  slot,
 }: {
-  active: boolean;
   spokenText: string[];
   page: StoryProps;
   onAllWordsRead: () => void;
+  slot: 'A' | 'B';
 }) => {
+  const {
+    activeSlot,
+    direction,
+    animationState,
+    finishAnimation,
+    readingState,
+    setReadingState,
+  } = usePageStore((state) => state);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const active = slot === activeSlot;
   const { text, imageSrc, imageLabel, pauseAt } = page;
   const arrayOfText = text.split(' ');
   const listOfWords = text
@@ -56,20 +68,23 @@ const Page = ({
   );
 
   useEffect(() => {
-    let timeout: NodeJS.Timeout | null;
+    if (!timeoutRef.current) {
+      if (allWordsRead && active && readingState !== 'completed') {
+        timeoutRef.current = setTimeout(() => {
+          setReadingState('completed');
 
-    if (allWordsRead && active) {
-      timeout = setTimeout(() => {
-        onAllWordsRead();
-      }, 3000);
+          onAllWordsRead();
+          timeoutRef.current = null;
+        }, 1000);
+      }
     }
 
     return () => {
-      if (timeout) {
-        clearTimeout(timeout);
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
       }
     };
-  }, [allWordsRead, onAllWordsRead, active]);
+  }, [allWordsRead, onAllWordsRead, active, setReadingState, readingState]);
 
   useSvgatorAnimation({
     id: imageSrc,
@@ -79,34 +94,45 @@ const Page = ({
   });
 
   return (
-    <>
-      <AnimationSvg
-        id={imageSrc}
-        name={imageSrc}
-        label={imageLabel}
-        styles={{ width: '100%', height: '100%' }}
-      />
-      <p
-        className={classNames(
-          'shrink-0 m-0 text-6xl text-zinc-700 leading-none text-center',
-          {
-            [styles.animate]: false,
-          },
-        )}
-      >
+    <div
+      onAnimationEnd={finishAnimation}
+      className={classNames(
+        'flex p-16 pb-30 flex-col w-full h-full z-1',
+        styles.page,
+        {
+          [styles.visible]: activeSlot === slot,
+          [styles.reverseAnimation]: direction !== 'next',
+          [styles.animateOut]:
+            animationState === 'animating' && activeSlot !== slot,
+          [styles.animateIn]:
+            animationState === 'animating' && activeSlot === slot,
+        },
+      )}
+    >
+      <div className="relative flex-1 min-h-0">
+        <AnimationSvg
+          id={imageSrc}
+          name={imageSrc}
+          label={imageLabel}
+          styles={{ width: '100%', height: '100%' }}
+        />
+      </div>
+      <p className="shrink-0 m-0 text-6xl text-zinc-700 leading-none text-center">
         {matchedWordsList.map(({ word, status }, index) => {
           return (
             <StoryWord
               word={arrayOfText[index]}
-              highlightedStatus={status}
+              highlightedStatus={
+                readingState === 'completed' ? 'matched' : status
+              }
               showTrailingSpace={index < arrayOfText.length - 1}
               key={index}
             />
           );
         })}
       </p>
-    </>
+    </div>
   );
 };
 
-export default Page;
+export default memo(Page);

@@ -24,7 +24,9 @@
       "@/components/*": ["components/*"],
       "@/assets/*": ["assets/*"],
       "@/utils/*": ["utils/*"],
-      "@/styles/*": ["styles/*"]
+      "@/styles/*": ["styles/*"],
+      "@/stores/*": ["app/stores/*"],
+      "@/providers/*": ["app/providers/*"]
     }
   },
   "include": [

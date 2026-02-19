@@ -3,6 +3,7 @@ interface StoryProps {
   imageSrc: string;
   imageLabel: string;
   pauseAt?: number;
+  id: string;
 }
 
 type MatchedWordsProps = {

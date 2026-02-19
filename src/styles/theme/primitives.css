@@ -16,7 +16,7 @@
   --h-warning: 85;
   --h-danger: 25;
   --h-neutral: 0;
-  --h-warm: 75;
+  --h-warm: 84.57;
   --h-extra-warm: 86.42;
 
   /* Lightness ramp */
@@ -32,7 +32,7 @@
 
   /* Chroma */
   --c-neutral: 0.01;
-  --c-neutral-warm: 0.0062;
+  --c-neutral-warm: 0.0057;
   --c-warm: 0.0034;
   --c-extra-warm: 0.0155;
   --c-ui: 0.0895;
