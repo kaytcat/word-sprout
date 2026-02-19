@@ -32,7 +32,9 @@ export function BarVisualization({ isListening, analyser, bars = 24 }: Props) {
       if (time - lastPhaseUpdateRef.current < 33) return;
       lastPhaseUpdateRef.current = time;
 
-      const lvl = isListening ? levelRef.current : 0;
+      if (!isListening) return;
+
+      const lvl = levelRef.current;
 
       // Only advance wave when there's meaningful audio. 0 being silent and 1 being loud.
       if (lvl > 0.02) {
@@ -47,14 +49,16 @@ export function BarVisualization({ isListening, analyser, bars = 24 }: Props) {
     };
 
     // Begin loop
-    rafRef.current = requestAnimationFrame(tick);
+    if (isListening) {
+      rafRef.current = requestAnimationFrame(tick);
+    }
 
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, [level, isListening]);
 
-  const QUIET = 0.3; // tune this (0.02–0.06)
+  const QUIET = 0.4; // tune this (0.02–0.06)
   const isQuiet = level < QUIET;
 
   const minH = 5; // px
@@ -86,7 +90,7 @@ export function BarVisualization({ isListening, analyser, bars = 24 }: Props) {
           const base = minH + amp * 0.28; // baseline “hill body”
           const motion = amp * 0.72 * envelope * wave; // movement portion
 
-          const height = base + motion;
+          const height = !isListening ? minH : base + motion;
           //   const height = minH + amp * envelope * (0.35 + 0.65 * wave);
 
           // Gradient slice amount
@@ -96,7 +100,7 @@ export function BarVisualization({ isListening, analyser, bars = 24 }: Props) {
             <div
               key={i}
               className={classNames(styles.waveBar, {
-                [styles.quiet]: isQuiet,
+                [styles.quiet]: isQuiet || !isListening,
               })}
               style={{
                 height: `${height}px`,

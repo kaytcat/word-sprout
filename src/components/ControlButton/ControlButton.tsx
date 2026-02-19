@@ -4,14 +4,14 @@ import Link from 'next/link';
 
 interface ControlButtonProps {
   ariaLabel?: string;
-  onClick: () => void;
+  onClick?: () => void;
   value: string | React.ReactNode;
   href?: string;
 }
 
 const ControlButton = ({
   ariaLabel,
-  onClick,
+  onClick = () => {},
   value,
   href,
 }: ControlButtonProps) => {
@@ -20,6 +20,7 @@ const ControlButton = ({
       <Link
         className={classNames(styles.button, 'px-6 py-2 text-lg')}
         href={href}
+        onClick={onClick}
       >
         {value}
       </Link>

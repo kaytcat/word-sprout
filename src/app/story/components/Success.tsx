@@ -1,33 +1,41 @@
+import { memo } from 'react';
+
+import classNames from 'classnames';
+
 import useSvgatorAnimation from '@/app/hooks/useSvgatorAnimation';
 import AnimationSvg from '@/components/AnimationSvg';
 
 import styles from './index.module.css';
 
-const Success = ({
-  id,
-  startAnimation,
-}: {
-  id: string;
-  startAnimation: boolean;
-}) => {
-  const { animate: animateSuccess } = useSvgatorAnimation({
+const Success = ({ isLastPage }: { isLastPage: boolean }) => {
+  const id = 'success';
+
+  useSvgatorAnimation({
     id,
+    animateOn: 'load',
   });
 
-  if (startAnimation) {
-    animateSuccess();
-  }
-
   return (
-    <div className={styles.success}>
-      <AnimationSvg
-        id={id}
-        name="success"
-        label="success"
-        styles={{ width: '100%', height: '100%' }}
-      />
+    <div
+      className={classNames('flex flex-col p-5', styles.success, {
+        [styles.final]: isLastPage,
+      })}
+    >
+      {isLastPage && (
+        <p className="text-4xl pt-5 font-bold text-center font-display shrink-0">
+          Great job!
+        </p>
+      )}
+      <div className="min-h-0">
+        <AnimationSvg
+          id={id}
+          name={isLastPage ? 'final-success' : 'success'}
+          label="success"
+          styles={{ width: '100%', height: '100%' }}
+        />
+      </div>
     </div>
   );
 };
 
-export default Success;
+export default memo(Success);

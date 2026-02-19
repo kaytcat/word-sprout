@@ -16,7 +16,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="flex flex-col items-center justify-center gap-5 mx-auto max-w-9/12 min-h-[90vh]">
+      <section className="flex flex-col items-center justify-center gap-5 mx-auto max-w-9/12 grow">
         <h1 className="text-5xl font-extrabold text-center font-nunito">
           Helping your child read, <br />
           word for word

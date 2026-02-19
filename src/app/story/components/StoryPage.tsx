@@ -1,15 +1,16 @@
 'use client';
-import { useEffect, useState, useRef } from 'react';
-import classNames from 'classnames';
-
-import useSpeechToText from '../hooks/useSpeechToText';
+import { useEffect, useRef } from 'react';
 
 import Page from './Page';
-import BarVisualization from './BarVisualization';
-import ControlButton from '@/components/ControlButton/ControlButton';
-import styles from './index.module.css';
-import { StoryProps } from '../types';
 import StoryCard from './StoryCard';
+import Success from './Success';
+import StoryControls from './StoryControls';
+import BarVisualization from './BarVisualization';
+
+import useSpeechToText from '../hooks/useSpeechToText';
+import { usePageStore } from '@/app/providers/pages-store-provider';
+
+import { StoryProps } from '../types';
 
 interface StoryPageProps {
   pages: StoryProps[];
@@ -32,24 +33,20 @@ interface PageAnimationState {
 }
 
 const StoryPage = ({ pages }: StoryPageProps) => {
+  const {
+    prevPage,
+    activeSlot,
+    animationState,
+    decrementPage,
+    incrementPage,
+    currentPage,
+    readingState,
+    restart,
+  } = usePageStore((state) => state);
   const startedRef = useRef(false);
   const isFirstPage = (p: number) => p === 0;
   const isLastPage = (p: number) => p === pages.length - 1;
-  const [pageAnimation, setPageAnimation] = useState<PageAnimationState>({
-    currentPage: 0,
-    firstPage: {
-      visible: true,
-      animate: null,
-      reverseAnimation: false,
-      page: 0,
-    },
-    secondPage: {
-      visible: false,
-      animate: null,
-      reverseAnimation: false,
-      page: 0,
-    },
-  });
+  const lastPage = currentPage === pages.length - 1;
 
   const {
     spokenText,
@@ -64,52 +61,28 @@ const StoryPage = ({ pages }: StoryPageProps) => {
     if (startedRef.current) return;
     startedRef.current = true;
     startListening();
+    restart();
   }, []);
 
-  const getPageAnimation = (
-    prevAnimations: PageAnimationState,
-    reverseAnimation: boolean,
-    page: number,
-  ): PageAnimationState => {
-    return {
-      currentPage: page,
-      firstPage: {
-        visible: !prevAnimations.firstPage.visible,
-        animate: prevAnimations.firstPage.animate === 'out' ? 'in' : 'out',
-        reverseAnimation,
-        page: prevAnimations.firstPage.visible
-          ? prevAnimations.firstPage.page
-          : page,
-      },
-      secondPage: {
-        visible: !prevAnimations.secondPage.visible,
-        animate: prevAnimations.secondPage.animate === 'in' ? 'out' : 'in',
-        reverseAnimation,
-        page: prevAnimations.secondPage.visible
-          ? prevAnimations.secondPage.page
-          : page,
-      },
-    };
-  };
+  const handleNextPage = (delay = false) => {
+    if (isLastPage(currentPage)) return;
 
-  const handleNextPage = () => {
     resetSpokenText();
 
-    setPageAnimation((prev) => {
-      if (isLastPage(prev.currentPage)) return prev;
+    if (!delay) {
+      return incrementPage();
+    }
 
-      return getPageAnimation(prev, false, prev.currentPage + 1);
-    });
+    setTimeout(() => {
+      incrementPage();
+    }, 2000);
   };
 
   const handlePrevPage = () => {
+    if (isFirstPage(currentPage)) return;
     resetSpokenText();
 
-    setPageAnimation((prev) => {
-      if (isFirstPage(prev.currentPage)) return prev;
-
-      return getPageAnimation(prev, true, prev.currentPage - 1);
-    });
+    decrementPage();
   };
 
   const handlePauseMic = () => {
@@ -121,83 +94,43 @@ const StoryPage = ({ pages }: StoryPageProps) => {
     return startListening();
   };
 
+  const getPage = (slot: 'A' | 'B') => {
+    if (animationState === 'animating' && activeSlot !== slot) {
+      return pages[prevPage];
+    }
+
+    return pages[currentPage];
+  };
+
   return (
     <>
       <StoryCard>
-        <div
-          className={classNames(
-            'flex p-16 pb-30 flex-col w-full h-full',
-            styles.page,
-            {
-              [styles.visible]: pageAnimation.firstPage.visible,
-              [styles.reverseAnimation]:
-                pageAnimation.firstPage.reverseAnimation,
-              [styles.animateOut]: pageAnimation.firstPage.animate === 'out',
-              [styles.animateIn]: pageAnimation.firstPage.animate === 'in',
-            },
-          )}
-        >
-          <Page
-            active={pageAnimation.firstPage.visible}
-            spokenText={spokenText}
-            onAllWordsRead={handleNextPage}
-            page={pages[pageAnimation.firstPage.page]}
-          />
-        </div>
+        {readingState === 'completed' && <Success isLastPage={lastPage} />}
+        <Page
+          slot="A"
+          spokenText={spokenText}
+          onAllWordsRead={() => handleNextPage(true)}
+          page={getPage('A')}
+        />
 
-        <div
-          className={classNames(
-            'flex p-16 pb-30 flex-col w-full h-full',
-            styles.page,
-            {
-              [styles.visible]: pageAnimation.secondPage.visible,
-              [styles.reverseAnimation]:
-                pageAnimation.secondPage.reverseAnimation,
-              [styles.animateOut]: pageAnimation.secondPage.animate === 'out',
-              [styles.animateIn]:
-                pageAnimation.secondPage.animate === 'in' ||
-                !pageAnimation.secondPage.animate,
-            },
-          )}
-        >
-          <Page
-            active={pageAnimation.secondPage.visible}
-            spokenText={spokenText}
-            onAllWordsRead={handleNextPage}
-            page={pages[pageAnimation.secondPage.page]}
-          />
-        </div>
-        <div className="absolute bottom-18 left-0 w-full">
+        <Page
+          slot="B"
+          spokenText={spokenText}
+          onAllWordsRead={() => handleNextPage(true)}
+          page={getPage('B')}
+        />
+
+        <div className="absolute bottom-18 left-0 w-full z-0">
           <BarVisualization analyser={analyser} isListening={isListening} />
         </div>
       </StoryCard>
-      <nav className="flex mb-8 justify-between whitespace-nowrap gap-5 w-full z10 left-0 py-5 text-2xl">
-        <ControlButton onClick={handlePrevPage} value="◀ Back" />
-        <div className="flex gap-2 justify-center w-full">
-          <ControlButton
-            onClick={handlePrevPage}
-            href="/stories"
-            ariaLabel="Back to stories"
-            value="◼"
-          />
-
-          <ControlButton
-            onClick={handlePauseMic}
-            ariaLabel={isListening ? 'Pause microphone' : 'Resume microphone'}
-            value={
-              <span className="relative">
-                <span
-                  className={classNames(styles.slash, { hidden: isListening })}
-                >
-                  │
-                </span>
-                🎤︎︎
-              </span>
-            }
-          />
-        </div>
-        <ControlButton onClick={handleNextPage} value="Next ▶" />
-      </nav>
+      <StoryControls
+        lastPage={lastPage}
+        onNextPage={handleNextPage}
+        onPrevPage={handlePrevPage}
+        onPauseMic={handlePauseMic}
+        isListening={isListening}
+      />
     </>
   );
 };

@@ -5,14 +5,33 @@
 
 .success {
   position: absolute;
-
-  z-index: 1;
-  width: 50%;
-  height: 50%;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 }
+
+.success.final {
+  animation: blendIn 0.5s ease-in-out 0s 1 normal forwards;
+}
+
+@keyframes blendIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+    background-color: white;
+  }
+}
+
+/* .success.visible {
+  opacity: 1;
+  background-color: white;
+  transition: opacity background-color 0.3s ease-in-out;
+} */
 
 .highlighted:before {
   z-index: -1;
@@ -43,11 +62,11 @@
   pointer-events: none;
 }
 
-.page:not(.visible).animateIn {
+.page:not(.visible) {
   transform: translateX(200%);
 }
 
-.page.visible.animateIn {
+.page.animateIn {
   animation: slideInLeft 0.5s forwards;
 }
 
