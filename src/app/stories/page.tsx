@@ -8,7 +8,7 @@ export default function StoriesPage() {
   const stories = getStories();
 
   return (
-    <section className="h-[calc(100vh-56px)] m-auto max-w-9/12 gap-5 flex flex-col items-center justify-center">
+    <section className="m-auto max-w-7/12 gap-5 flex flex-col items-center justify-center">
       <div className="text-center py-10">
         <h1 className="text-4xl font-bold font-display">Stories</h1>
         <p className="mt-4 text-lg">Explore our collection of stories.</p>
