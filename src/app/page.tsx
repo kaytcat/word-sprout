@@ -16,7 +16,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="flex flex-col items-center justify-center gap-5 mx-auto max-w-9/12 grow">
+      <section className="h-[calc(100vh-56px)] gap-5 flex flex-col items-center justify-center">
         <h1 className="text-5xl font-extrabold text-center font-nunito">
           Helping your child read, <br />
           word for word
@@ -36,9 +36,9 @@ export default function Home() {
         </p>
         <LinkButton href="/stories" value="Browse Stories" />
       </section>
-
-      <SectionDivider type="dark" />
-      <section className="bg-(--bg-warm) px-8 pb-16"></section>
+      <section>
+        <p className="text-lg font-lexend h-50">More content</p>
+      </section>
     </>
   );
 }

@@ -1,18 +1,15 @@
-interface StoryProps {
+type StoryItem = {
+  id: string;
+  page: number;
   text: string;
   imageSrc: string;
   imageLabel: string;
   pauseAt?: number;
-  id: string;
-}
+};
 
 type MatchedWordsProps = {
   word: string;
   status: 'unmatched' | 'matched' | 'skipped';
 };
 
-interface StoryPageProps {
-  pages: StoryProps[];
-}
-
-export type { StoryProps, MatchedWordsProps, StoryPageProps };
+export type { StoryItem, MatchedWordsProps };

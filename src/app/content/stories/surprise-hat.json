@@ -1,0 +1,34 @@
+[
+  {
+    "id": "page-1",
+    "page": 1,
+    "text": "I see a cat.",
+    "imageSrc": "I-see-a-cat",
+    "imageLabel": "I see a cat",
+    "pauseAt": 3000
+  },
+  {
+    "id": "page-2",
+    "page": 2,
+    "text": "The cat is on a hat.",
+    "imageSrc": "cat-on-the-hat",
+    "imageLabel": "The cat is on a hat",
+    "pauseAt": 3000
+  },
+  {
+    "id": "page-3",
+    "page": 3,
+    "text": "The cat is on my hat.",
+    "imageSrc": "cat-on-my-hat",
+    "imageLabel": "The cat is on my hat",
+    "pauseAt": 1500
+  },
+  {
+    "id": "page-4",
+    "page": 4,
+    "text": "I can not see",
+    "imageSrc": "I-can-not-see",
+    "imageLabel": "I can not see!",
+    "pauseAt": 800
+  }
+]

@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, use, Suspense } from 'react';
 
 import Page from './Page';
 import StoryCard from './StoryCard';
@@ -10,29 +10,11 @@ import BarVisualization from './BarVisualization';
 import useSpeechToText from '../hooks/useSpeechToText';
 import { usePageStore } from '@/app/providers/pages-store-provider';
 
-import { StoryProps } from '../types';
+import { StoryItem } from '@/lib/story/types';
 
-interface StoryPageProps {
-  pages: StoryProps[];
-}
+const Story = ({ story }: { story: Promise<StoryItem[]> }) => {
+  const pages = use(story);
 
-interface PageAnimationState {
-  currentPage: number;
-  firstPage: {
-    visible: boolean;
-    animate: 'in' | 'out' | null;
-    reverseAnimation: boolean;
-    page: number;
-  };
-  secondPage: {
-    visible: boolean;
-    animate: 'in' | 'out' | null;
-    reverseAnimation: boolean;
-    page: number;
-  };
-}
-
-const StoryPage = ({ pages }: StoryPageProps) => {
   const {
     prevPage,
     activeSlot,
@@ -135,4 +117,4 @@ const StoryPage = ({ pages }: StoryPageProps) => {
   );
 };
 
-export default StoryPage;
+export default Story;

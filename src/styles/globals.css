@@ -19,6 +19,7 @@ body {
 
 svg {
   pointer-events: all;
+  font-family: var(--font-body), system-ui, sans-serif;
 }
 
 h1,

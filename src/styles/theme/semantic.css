@@ -2,6 +2,11 @@
   --bg-default: var(--neutral-warm-2);
   --bg-secondary: var(--warm-cream-1);
   --bg-warm: var(--warm-cream-1);
+  --bg-darker: var(--neutral-warm-3);
+
+  --color-gray-1: var(--gray-1);
+  --color-gray-2: var(--gray-2);
+  --color-gray-3: var(--gray-3);
 
   --text-primary: var(--gray-9);
   --text-secondary: var(--gray-7);
