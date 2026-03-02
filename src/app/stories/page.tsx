@@ -1,8 +1,21 @@
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 
 import Stories from './components/Stories';
 import getStories from '@/lib/stories/getStories';
 import LoadingStories from './components/LoadingStories';
+
+export const metadata: Metadata = {
+  title: 'Stories | Word Sprout',
+  description:
+    'Browse our collection of interactive stories designed to help children learn to read. Each story features AI speech recognition and real-time animation.',
+  openGraph: {
+    title: 'Stories | Word Sprout',
+    description: 'Browse interactive stories for kids',
+    type: 'website',
+    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+  },
+};
 
 export default function StoriesPage() {
   const stories = getStories();
