@@ -3,7 +3,6 @@
 import useSvgatorAnimation from './hooks/useSvgatorAnimation';
 
 import AnimationSvg from '@/components/AnimationSvg';
-import SectionDivider from '@/components/layout/SectionDivider';
 import LinkButton from '@/components/LinkButton';
 
 export default function Home() {
@@ -21,7 +20,7 @@ export default function Home() {
           Helping your child read, <br />
           word for word
         </h1>
-        <div className="bg-(--bg-warm) rounded-[5rem] px-5">
+        <div className="rounded-[5rem] px-5">
           <AnimationSvg
             id={id}
             label="Word sprout hero"
@@ -30,14 +29,11 @@ export default function Home() {
           />
         </div>
 
-        <p className="text-lg font-lexend">
-          Interactive stories designed to help your <br />
-          child grow into a confident reader.
+        <p className="text-lg font-lexend text-center">
+          Interactive stories designed to help children <br />
+          grow into confident readers.
         </p>
         <LinkButton href="/stories" value="Browse Stories" />
-      </section>
-      <section>
-        <p className="text-lg font-lexend h-50">More content</p>
       </section>
     </>
   );

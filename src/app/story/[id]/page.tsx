@@ -1,9 +1,7 @@
 import { Suspense } from 'react';
 
 import Story from './components/Story';
-import StoryCard from './components/StoryCard';
 import getStory from '@/app/lib/story/getStory';
-import Skeleton from '@/components/Skeleton';
 import LoadingStory from './components/LoadingStory';
 
 export default async function StoryPage({
