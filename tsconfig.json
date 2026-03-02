@@ -26,7 +26,8 @@
       "@/utils/*": ["utils/*"],
       "@/styles/*": ["styles/*"],
       "@/stores/*": ["app/stores/*"],
-      "@/providers/*": ["app/providers/*"]
+      "@/providers/*": ["app/providers/*"],
+      "@/lib/*": ["app/lib/*"]
     }
   },
   "include": [

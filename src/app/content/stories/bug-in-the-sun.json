@@ -1,0 +1,50 @@
+[
+  {
+    "id": "page-1",
+    "page": 1,
+    "text": "The sun is out.",
+    "imageSrc": "bug-in-the-sun-page-1",
+    "imageLabel": "The sun is out.",
+    "pauseAt": 1400
+  },
+  {
+    "id": "page-2",
+    "page": 2,
+    "text": "I sit on a mat.",
+    "imageSrc": "bug-in-the-sun-page-2",
+    "imageLabel": "I sit on a mat.",
+    "pauseAt": 1100
+  },
+  {
+    "id": "page-3",
+    "page": 3,
+    "text": "Jam is in my bag.",
+    "imageSrc": "bug-in-the-sun-page-3",
+    "imageLabel": "Jam is in my bag.",
+    "pauseAt": 1000
+  },
+  {
+    "id": "page-4",
+    "page": 4,
+    "text": "A bug is on the jam.",
+    "imageSrc": "bug-in-the-sun-page-4",
+    "imageLabel": "A bug is on the jam.",
+    "pauseAt": 1600
+  },
+  {
+    "id": "page-5",
+    "page": 5,
+    "text": "The bug can run.",
+    "imageSrc": "bug-in-the-sun-page-5",
+    "imageLabel": "The bug can run.",
+    "pauseAt": 300
+  },
+  {
+    "id": "page-6",
+    "page": 6,
+    "text": "We run in the sun.",
+    "imageSrc": "bug-in-the-sun-page-6",
+    "imageLabel": "We run in the sun.",
+    "pauseAt": 3000
+  }
+]

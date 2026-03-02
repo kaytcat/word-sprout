@@ -24,7 +24,7 @@ const StoryControls = ({
 
   if (storyIsCompleted && lastPage) {
     return (
-      <nav className="flex mb-8 justify-between whitespace-nowrap gap-5 w-full z10 left-0 py-5 text-2xl">
+      <nav className="flex justify-between whitespace-nowrap gap-5 w-full z10 left-0 py-5 text-2xl">
         <ControlButton href="/stories" value="◀ Back to stories" />
         <ControlButton value="Restart ↺" onClick={restart} />
       </nav>
@@ -32,7 +32,7 @@ const StoryControls = ({
   }
 
   return (
-    <nav className="flex mb-8 justify-between whitespace-nowrap gap-5 w-full z10 left-0 py-5 text-2xl">
+    <nav className="flex justify-between whitespace-nowrap gap-5 w-full z10 left-0 py-5 text-2xl">
       <ControlButton onClick={onPrevPage} value="◀ Back" />
       <div className="flex gap-2 justify-center w-full">
         <ControlButton href="/stories" ariaLabel="Back to stories" value="◼" />

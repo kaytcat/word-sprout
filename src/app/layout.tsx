@@ -32,17 +32,19 @@ export default function RootLayout({
       lang="en"
       className={`${lexend.variable} ${nunito.variable} antialiased`}
     >
-      <body>
+      <body className="min-h-screen flex flex-col">
         <PageStoreProvider>
-          <header className="sticky top-0 z-50 w-full items-center">
-            <div className="px-6 pt-4 flex w-full items-center justify-between">
+          <header className="sticky bg-white top-0 z-50 w-full items-center sm:bg-transparent">
+            <div className="px-6 sm:pt-4 pt-2 flex w-full items-center justify-between">
               <Logo />
               <NavBar />
             </div>
           </header>
 
-          <main className="bg-(--bg-default) min-h-screen">
+          <main className="relative bg-(--bg-default)">
             <svg
+              aria-hidden="true"
+              className="top-12 w-full sm:top-0 sm:absolute sticky z-10"
               id="header-wave"
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 1200 50"

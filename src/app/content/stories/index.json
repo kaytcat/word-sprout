@@ -1,0 +1,20 @@
+[
+  {
+    "id": "cat-and-the-hat",
+    "title": "Cat and the Hat",
+    "label": "A story about a cat and a hat.",
+    "src": "cat-and-the-hat-page-6"
+  },
+  {
+    "id": "the-big-dog",
+    "title": "The Big Dog",
+    "label": "A story about a big dog.",
+    "src": "the-big-dog"
+  },
+  {
+    "id": "bug-in-the-sun",
+    "title": "Bug in the Sun",
+    "label": "A story about a picknick in the sun with a friendly bug.",
+    "src": "bug-in-the-sun-cover"
+  }
+]

@@ -97,7 +97,7 @@ const Page = ({
     <div
       onAnimationEnd={finishAnimation}
       className={classNames(
-        'flex p-16 pb-30 flex-col w-full h-full z-1',
+        'flex p-10 pb-30 flex-col w-full h-full z-1',
         styles.page,
         {
           [styles.visible]: activeSlot === slot,
