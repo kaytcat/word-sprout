@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Lexend, Nunito } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 
 import Logo from '@/components/layout/Logo';
 import NavBar from '@/components/NavBar';
@@ -92,6 +93,7 @@ export default function RootLayout({
             {children}
           </main>
         </PageStoreProvider>
+        <Analytics />
       </body>
     </html>
   );
