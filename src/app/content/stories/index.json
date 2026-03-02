@@ -2,37 +2,19 @@
   {
     "id": "surprise-hat",
     "title": "Surprise Hat",
-    "label": "A story about a cat and a hat",
+    "label": "A story about a cat and a hat.",
     "src": "surprise-hat-cover"
   },
   {
-    "id": "surprise-hat",
-    "title": "A Trip to Space",
-    "label": "A story about a cat and a hat",
-    "src": "surprise-hat-cover"
+    "id": "the-big-dog",
+    "title": "The Big Dog",
+    "label": "A story about a big dog.",
+    "src": "the-big-dog"
   },
   {
-    "id": "surprise-hat",
-    "title": "Surprise Hat",
-    "label": "A story about a cat and a hat",
-    "src": "surprise-hat-cover"
-  },
-  {
-    "id": "surprise-hat",
-    "title": "A Trip to Space",
-    "label": "A story about a cat and a hat",
-    "src": "surprise-hat-cover"
-  },
-  {
-    "id": "surprise-hat",
-    "title": "Surprise Hat",
-    "label": "A story about a cat and a hat",
-    "src": "surprise-hat-cover"
-  },
-  {
-    "id": "surprise-hat",
-    "title": "A Trip to Space",
-    "label": "A story about a cat and a hat",
-    "src": "surprise-hat-cover"
+    "id": "bug-in-the-sun",
+    "title": "Bug in the Sun",
+    "label": "A story about a picknick in the sun with a friendly bug.",
+    "src": "bug-in-the-sun-cover"
   }
 ]

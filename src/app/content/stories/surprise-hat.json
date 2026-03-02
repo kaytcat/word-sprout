@@ -30,5 +30,21 @@
     "imageSrc": "I-can-not-see",
     "imageLabel": "I can not see!",
     "pauseAt": 800
+  },
+  {
+    "id": "page-5",
+    "page": 5,
+    "text": "The cat can see me.",
+    "imageSrc": "cat-can-see-me",
+    "imageLabel": "The cat can see me!",
+    "pauseAt": 900
+  },
+    {
+    "id": "page-6",
+    "page": 6,
+    "text": "The cat is on me.",
+    "imageSrc": "surprise-hat-cover",
+    "imageLabel": "The cat is on me!",
+    "pauseAt": 0
   }
 ]
