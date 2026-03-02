@@ -16,7 +16,6 @@ const useSvgatorAnimation = ({
   id,
   animateOn,
   pauseAt,
-  // Passses a route to be used
   onClick,
   resume,
 }: UseSvgatorAnimationProps) => {
@@ -126,11 +125,7 @@ const useSvgatorAnimation = ({
   }, [resume]);
 
   const animate = () => {
-    if (playerRef.current?.hasEnded) {
-      playerRef.current?.restart();
-    } else {
-      playerRef.current?.restart();
-    }
+    playerRef.current?.restart();
   };
 
   return { animate };

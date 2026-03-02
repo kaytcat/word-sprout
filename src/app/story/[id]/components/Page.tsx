@@ -6,7 +6,7 @@ import { usePageStore } from '@/app/providers/pages-store-provider';
 import AnimationSvg from '@/components/AnimationSvg';
 import StoryWord from './StoryWord';
 
-import { StoryProps, MatchedWordsProps } from '../types';
+import { StoryItem, MatchedWordsProps } from '@/lib/story/types';
 
 import styles from './index.module.css';
 
@@ -17,7 +17,7 @@ const Page = ({
   slot,
 }: {
   spokenText: string[];
-  page: StoryProps;
+  page: StoryItem;
   onAllWordsRead: () => void;
   slot: 'A' | 'B';
 }) => {

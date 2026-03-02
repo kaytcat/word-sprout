@@ -1,4 +1,6 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
+import { z } from 'zod';
+
 import mergeOverlap from '../utils/mergeOverlaps';
 
 interface useSpeechToTextReturn {
@@ -9,6 +11,12 @@ interface useSpeechToTextReturn {
   spokenText: string[];
   isListening: boolean;
 }
+
+// Validate server messages
+const serverMessageSchema = z.object({
+  type: z.string(),
+  text: z.string().optional(),
+});
 
 const useSpeechToText = (): useSpeechToTextReturn => {
   const streamRef = useRef<MediaStream | null>(null);
@@ -95,15 +103,20 @@ const useSpeechToText = (): useSpeechToTextReturn => {
 
     // Handle messages from server
     ws.onmessage = (event: MessageEvent) => {
-      const { type, text } = JSON.parse(event.data);
+      try {
+        const parsed = JSON.parse(event.data);
+        const validated = serverMessageSchema.parse(parsed);
 
-      if (!text) return;
+        const text = validated.text;
+        if (!text) return;
 
-      setSpokenText((prev: string[]) => {
-        const results = mergeOverlap(prev, text.split(' '));
-
-        return results;
-      });
+        setSpokenText((prev: string[]) => {
+          const results = mergeOverlap(prev, text.split(' '));
+          return results;
+        });
+      } catch (err) {
+        console.error('Invalid message from server:', err);
+      }
     };
     // Handle errors
     ws.onerror = (err) => console.error('socketRef error:', err);
@@ -125,6 +138,7 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     // Stop audio
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
+
     // Clean up AudioWorklet
     sourceRef.current?.disconnect();
     workletRef.current?.port.postMessage({ type: 'stop' });
@@ -132,7 +146,7 @@ const useSpeechToText = (): useSpeechToTextReturn => {
 
     // Suspend audio context
     if (audioContextRef.current?.state === 'running') {
-      await audioContextRef.current.close(); // 🔥 THIS is the key
+      await audioContextRef.current.close();
       audioContextRef.current = null;
     }
 
