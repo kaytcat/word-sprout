@@ -1,50 +1,55 @@
-[
-  {
-    "id": "page-1",
-    "page": 1,
-    "text": "I see a cat.",
-    "imageSrc": "cat-and-the-hat-page-1",
-    "imageLabel": "I see a cat",
-    "pauseAt": 3000
-  },
-  {
-    "id": "page-2",
-    "page": 2,
-    "text": "The cat is on a hat.",
-    "imageSrc": "cat-and-the-hat-page-2",
-    "imageLabel": "The cat is on a hat",
-    "pauseAt": 3000
-  },
-  {
-    "id": "page-3",
-    "page": 3,
-    "text": "The cat is on my hat.",
-    "imageSrc": "cat-and-the-hat-page-3",
-    "imageLabel": "The cat is on my hat",
-    "pauseAt": 1500
-  },
-  {
-    "id": "page-4",
-    "page": 4,
-    "text": "I can not see",
-    "imageSrc": "cat-and-the-hat-page-4",
-    "imageLabel": "I can not see!",
-    "pauseAt": 800
-  },
-  {
-    "id": "page-5",
-    "page": 5,
-    "text": "The cat can see me.",
-    "imageSrc": "cat-and-the-hat-page-5",
-    "imageLabel": "The cat can see me!",
-    "pauseAt": 900
-  },
-  {
-    "id": "page-6",
-    "page": 6,
-    "text": "The cat is on me.",
-    "imageSrc": "cat-and-the-hat-page-6",
-    "imageLabel": "The cat is on me!",
-    "pauseAt": 0
-  }
-]
+{
+  "id": "cat-and-the-hat",
+  "title": "The Cat and the Hat",
+  "cover": "cat-and-the-hat-page-6",
+  "story": [
+    {
+      "id": "page-1",
+      "page": 1,
+      "text": "I see a cat.",
+      "imageSrc": "cat-and-the-hat-page-1",
+      "imageLabel": "I see a cat",
+      "pauseAt": 3000
+    },
+    {
+      "id": "page-2",
+      "page": 2,
+      "text": "The cat is on a hat.",
+      "imageSrc": "cat-and-the-hat-page-2",
+      "imageLabel": "The cat is on a hat",
+      "pauseAt": 3000
+    },
+    {
+      "id": "page-3",
+      "page": 3,
+      "text": "The cat is on my hat.",
+      "imageSrc": "cat-and-the-hat-page-3",
+      "imageLabel": "The cat is on my hat",
+      "pauseAt": 1500
+    },
+    {
+      "id": "page-4",
+      "page": 4,
+      "text": "I can not see",
+      "imageSrc": "cat-and-the-hat-page-4",
+      "imageLabel": "I can not see!",
+      "pauseAt": 800
+    },
+    {
+      "id": "page-5",
+      "page": 5,
+      "text": "The cat can see me.",
+      "imageSrc": "cat-and-the-hat-page-5",
+      "imageLabel": "The cat can see me!",
+      "pauseAt": 900
+    },
+    {
+      "id": "page-6",
+      "page": 6,
+      "text": "The cat is on me.",
+      "imageSrc": "cat-and-the-hat-page-6",
+      "imageLabel": "The cat is on me!",
+      "pauseAt": 0
+    }
+  ]
+}

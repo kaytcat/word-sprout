@@ -10,10 +10,10 @@ import BarVisualization from './BarVisualization';
 import useSpeechToText from '../hooks/useSpeechToText';
 import { usePageStore } from '@/app/providers/pages-store-provider';
 
-import { StoryItem } from '@/lib/story/types';
+import { StoryProps } from '@/lib/story/types';
 
-const Story = ({ story }: { story: Promise<StoryItem[]> }) => {
-  const pages = use(story);
+const Story = ({ story }: { story: Promise<StoryProps> }) => {
+  const { story: pages } = use(story);
 
   const {
     prevPage,

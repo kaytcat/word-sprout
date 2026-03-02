@@ -1,50 +1,55 @@
-[
-  {
-    "id": "page-1",
-    "page": 1,
-    "text": "The dog is big.",
-    "imageSrc": "the-big-dog-page-1",
-    "imageLabel": "The dog is big.",
-    "pauseAt": 1400
-  },
-  {
-    "id": "page-2",
-    "page": 2,
-    "text": "The dog is in a pit.",
-    "imageSrc": "the-big-dog-page-2",
-    "imageLabel": "The dog is in a pit.",
-    "pauseAt": 1300
-  },
-  {
-    "id": "page-3",
-    "page": 3,
-    "text": "The dog can dig.",
-    "imageSrc": "the-big-dog-page-3",
-    "imageLabel": "The dog can dig.",
-    "pauseAt": 1400
-  },
-  {
-    "id": "page-4",
-    "page": 4,
-    "text": "The dog digs a big pit.",
-    "imageSrc": "the-big-dog-page-4",
-    "imageLabel": "The dog digs a big pit.",
-    "pauseAt": 1600
-  },
-  {
-    "id": "page-5",
-    "page": 5,
-    "text": "Look! The dog is not big",
-    "imageSrc": "the-big-dog-page-5",
-    "imageLabel": "The dog is not big.",
-    "pauseAt": 900
-  },
-  {
-    "id": "page-6",
-    "page": 6,
-    "text": "The dog is in a big pit.",
-    "imageSrc": "the-big-dog-page-6",
-    "imageLabel": "The dog is in a big pit.",
-    "pauseAt": 1000
-  }
-]
+{
+  "id": "the-big-dog",
+  "title": "The Big Dog",
+  "cover": "the-big-dog",
+  "story": [
+    {
+      "id": "page-1",
+      "page": 1,
+      "text": "The dog is big.",
+      "imageSrc": "the-big-dog-page-1",
+      "imageLabel": "The dog is big.",
+      "pauseAt": 1400
+    },
+    {
+      "id": "page-2",
+      "page": 2,
+      "text": "The dog is in a pit.",
+      "imageSrc": "the-big-dog-page-2",
+      "imageLabel": "The dog is in a pit.",
+      "pauseAt": 1300
+    },
+    {
+      "id": "page-3",
+      "page": 3,
+      "text": "The dog can dig.",
+      "imageSrc": "the-big-dog-page-3",
+      "imageLabel": "The dog can dig.",
+      "pauseAt": 1400
+    },
+    {
+      "id": "page-4",
+      "page": 4,
+      "text": "The dog digs a big pit.",
+      "imageSrc": "the-big-dog-page-4",
+      "imageLabel": "The dog digs a big pit.",
+      "pauseAt": 1600
+    },
+    {
+      "id": "page-5",
+      "page": 5,
+      "text": "Look! The dog is not big",
+      "imageSrc": "the-big-dog-page-5",
+      "imageLabel": "The dog is not big.",
+      "pauseAt": 900
+    },
+    {
+      "id": "page-6",
+      "page": 6,
+      "text": "The dog is in a big pit.",
+      "imageSrc": "the-big-dog-page-6",
+      "imageLabel": "The dog is in a big pit.",
+      "pauseAt": 1000
+    }
+  ]
+}
