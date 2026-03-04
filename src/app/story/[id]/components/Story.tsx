@@ -38,7 +38,6 @@ const Story = ({ story }: { story: Promise<StoryProps> }) => {
     analyser,
     isListening,
   } = useSpeechToText();
-
   useEffect(() => {
     if (startedRef.current) return;
     startedRef.current = true;
