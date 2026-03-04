@@ -19,9 +19,6 @@ const serverMessageSchema = z.object({
 });
 
 const useSpeechToText = (): useSpeechToTextReturn => {
-  const msgCount = useRef(0);
-  const bytesTotal = useRef(0);
-
   // batching state
   const floatQueueRef = useRef<Float32Array[]>([]);
   const queuedSamplesRef = useRef(0);
@@ -101,17 +98,6 @@ const useSpeechToText = (): useSpeechToTextReturn => {
       floatQueueRef.current = [];
       queuedSamplesRef.current = 0;
 
-      setInterval(() => {
-        const count = msgCount.current;
-        const total = bytesTotal.current;
-        const avgBytes = count ? Math.round(total / count) : 0;
-
-        console.log('msgs/sec:', count, 'avg bytes/msg:', avgBytes);
-
-        msgCount.current = 0;
-        bytesTotal.current = 0;
-      }, 1000);
-
       ws.send(
         JSON.stringify({
           type: 'config',
@@ -156,11 +142,8 @@ const useSpeechToText = (): useSpeechToTextReturn => {
           }
 
           socketRef.current.send(out.buffer);
-          msgCount.current++;
-          bytesTotal.current += out.byteLength;
           queuedSamplesRef.current -= TARGET_SAMPLES;
         }
-        // ---------------------------------------------------------------
       };
     };
 
