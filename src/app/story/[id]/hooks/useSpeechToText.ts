@@ -126,7 +126,7 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     // Handle errors
     ws.onerror = (err) => console.error('socketRef error:', err);
     ws.onclose = (err) => {
-      console.log('WS closed.');
+      console.log('WS closed.', err);
     };
 
     socketRef.current = ws;
