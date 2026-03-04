@@ -85,7 +85,7 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     const ws = new WebSocket(`${wsUrl}?ticket=${encodeURIComponent(ticket)}`);
     ws.binaryType = 'arraybuffer'; // important for sending raw PCM
     ws.onopen = () => {
-      console.log('WebSocket connected, starting audio stream.');
+      console.log('WebSocket connected');
 
       ws.send(
         JSON.stringify({
@@ -94,6 +94,7 @@ const useSpeechToText = (): useSpeechToTextReturn => {
         }),
       );
 
+      console.log('Config sent starting audio stream.');
       // Listen for messages from the worklet (PCM float32 chunks)
       worklet.port.onmessage = (event) => {
         const { speaking, samples } = event.data as {
@@ -124,8 +125,8 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     };
     // Handle errors
     ws.onerror = (err) => console.error('socketRef error:', err);
-    ws.onclose = () => {
-      console.log('WS closed.');
+    ws.onclose = (err) => {
+      console.log('WS closed.', err);
     };
 
     socketRef.current = ws;
