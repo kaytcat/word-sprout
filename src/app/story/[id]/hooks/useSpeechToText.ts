@@ -77,7 +77,12 @@ const useSpeechToText = (): useSpeechToTextReturn => {
 
     source.connect(worklet);
 
-    const ws = new WebSocket('ws://localhost:3001');
+    const { ticket } = await fetch('/api/ws-ticket').then((r) => r.json());
+    const wsUrl = process.env.NEXT_PUBLIC_WS_URL;
+    if (!wsUrl) {
+      throw new Error('Missing NEXT_PUBLIC_WS_URL');
+    }
+    const ws = new WebSocket(`${wsUrl}?ticket=${encodeURIComponent(ticket)}`);
     ws.binaryType = 'arraybuffer'; // important for sending raw PCM
     ws.onopen = () => {
       console.log('WebSocket connected, starting audio stream.');
@@ -109,7 +114,6 @@ const useSpeechToText = (): useSpeechToTextReturn => {
 
         const text = validated.text;
         if (!text) return;
-
         setSpokenText((prev: string[]) => {
           const results = mergeOverlap(prev, text.split(' '));
           return results;
