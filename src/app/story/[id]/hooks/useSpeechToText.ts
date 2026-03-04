@@ -19,6 +19,14 @@ const serverMessageSchema = z.object({
 });
 
 const useSpeechToText = (): useSpeechToTextReturn => {
+  const msgCount = useRef(0);
+  const bytesTotal = useRef(0);
+
+  // batching state
+  const floatQueueRef = useRef<Float32Array[]>([]);
+  const queuedSamplesRef = useRef(0);
+  const TARGET_SAMPLES = 640; // 40ms @ 16kHz (good default)
+
   const streamRef = useRef<MediaStream | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
   const sourceRef = useRef<MediaStreamAudioSourceNode | null>(null);
@@ -82,10 +90,27 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     if (!wsUrl) {
       throw new Error('Missing NEXT_PUBLIC_WS_URL');
     }
+
     const ws = new WebSocket(`${wsUrl}?ticket=${encodeURIComponent(ticket)}`);
     ws.binaryType = 'arraybuffer'; // important for sending raw PCM
+
     ws.onopen = () => {
       console.log('WebSocket connected');
+
+      // clear batching buffers when (re)connecting
+      floatQueueRef.current = [];
+      queuedSamplesRef.current = 0;
+
+      setInterval(() => {
+        const count = msgCount.current;
+        const total = bytesTotal.current;
+        const avgBytes = count ? Math.round(total / count) : 0;
+
+        console.log('msgs/sec:', count, 'avg bytes/msg:', avgBytes);
+
+        msgCount.current = 0;
+        bytesTotal.current = 0;
+      }, 1000);
 
       ws.send(
         JSON.stringify({
@@ -95,15 +120,47 @@ const useSpeechToText = (): useSpeechToTextReturn => {
       );
 
       console.log('Config sent starting audio stream.');
+
       // Listen for messages from the worklet (PCM float32 chunks)
       worklet.port.onmessage = (event) => {
         const { speaking, samples } = event.data as {
           speaking: boolean;
           samples: Float32Array;
         };
-        if (speaking && socketRef.current?.readyState === WebSocket.OPEN) {
-          socketRef.current?.send(samples.buffer);
+
+        if (!speaking || socketRef.current?.readyState !== WebSocket.OPEN) {
+          return;
         }
+
+        // batch 8ms chunks into ~40ms chunks before sending
+        floatQueueRef.current.push(samples);
+        queuedSamplesRef.current += samples.length;
+
+        while (queuedSamplesRef.current >= TARGET_SAMPLES) {
+          const out = new Float32Array(TARGET_SAMPLES);
+          let offset = 0;
+
+          while (offset < TARGET_SAMPLES) {
+            const head = floatQueueRef.current[0];
+            const need = TARGET_SAMPLES - offset;
+
+            if (head.length <= need) {
+              out.set(head, offset);
+              offset += head.length;
+              floatQueueRef.current.shift();
+            } else {
+              out.set(head.subarray(0, need), offset);
+              floatQueueRef.current[0] = head.subarray(need);
+              offset += need;
+            }
+          }
+
+          socketRef.current.send(out.buffer);
+          msgCount.current++;
+          bytesTotal.current += out.byteLength;
+          queuedSamplesRef.current -= TARGET_SAMPLES;
+        }
+        // ---------------------------------------------------------------
       };
     };
 
@@ -123,6 +180,7 @@ const useSpeechToText = (): useSpeechToTextReturn => {
         console.error('Invalid message from server:', err);
       }
     };
+
     // Handle errors
     ws.onerror = (err) => console.error('socketRef error:', err);
     ws.onclose = (err) => {
@@ -139,6 +197,10 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     if (socketRef.current?.readyState === WebSocket.OPEN) {
       socketRef.current.send(JSON.stringify({ type: 'endOfStream' }));
     }
+
+    // clear batching buffers on stop
+    floatQueueRef.current = [];
+    queuedSamplesRef.current = 0;
 
     // Stop audio
     streamRef.current?.getTracks().forEach((t) => t.stop());
