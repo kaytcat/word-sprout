@@ -13,12 +13,10 @@ import styles from './index.module.css';
 const Page = ({
   spokenText,
   page,
-  onAllWordsRead,
   slot,
 }: {
   spokenText: string[];
   page: StoryItem;
-  onAllWordsRead: () => void;
   slot: 'A' | 'B';
 }) => {
   const {
@@ -44,39 +42,34 @@ const Page = ({
       }),
     );
 
-  const matchedWordsList = spokenText.reduce(
-    (acc: MatchedWordsProps[], text) => {
-      const matchedIndex = acc.findIndex(
-        ({ word, status }) => word === text && status === 'unmatched',
-      );
-      if (matchedIndex !== -1) {
-        acc[matchedIndex].status = 'matched';
-        acc = acc.map((item, index) => {
-          if (index < matchedIndex && item.status === 'unmatched') {
-            return { ...item, status: 'skipped' };
-          }
-          return item;
-        });
-      }
-      return acc;
-    },
-    listOfWords,
-  );
+  const matchedWordsList = active
+    ? spokenText.reduce((acc: MatchedWordsProps[], text) => {
+        const matchedIndex = acc.findIndex(
+          ({ word, status }) => word === text && status === 'unmatched',
+        );
+        if (matchedIndex !== -1) {
+          acc[matchedIndex].status = 'matched';
+          acc = acc.map((item, index) => {
+            if (index < matchedIndex && item.status === 'unmatched') {
+              return { ...item, status: 'skipped' };
+            }
+            return item;
+          });
+        }
+        return acc;
+      }, listOfWords)
+    : [];
 
-  const allWordsRead = matchedWordsList.every(
-    ({ status }) => status !== 'unmatched',
-  );
+  const allWordsRead = active
+    ? matchedWordsList.every(({ status }) => status !== 'unmatched')
+    : false;
 
   useEffect(() => {
-    if (!timeoutRef.current) {
-      if (allWordsRead && active && readingState !== 'completed') {
-        timeoutRef.current = setTimeout(() => {
-          setReadingState('completed');
-
-          onAllWordsRead();
-          timeoutRef.current = null;
-        }, 1000);
-      }
+    if (!timeoutRef.current && allWordsRead) {
+      timeoutRef.current = setTimeout(() => {
+        setReadingState('completed');
+        timeoutRef.current = null;
+      }, 1500);
     }
 
     return () => {
@@ -84,7 +77,7 @@ const Page = ({
         clearTimeout(timeoutRef.current);
       }
     };
-  }, [allWordsRead, onAllWordsRead, active, setReadingState, readingState]);
+  }, [allWordsRead, timeoutRef, setReadingState]);
 
   useSvgatorAnimation({
     id: imageSrc,
@@ -117,7 +110,7 @@ const Page = ({
           styles={{ width: '100%', height: '100%' }}
         />
       </div>
-      <p className="shrink-0 m-0 text-6xl text-zinc-700 leading-none text-center">
+      <p className="shrink-0 m-0 text-6xl text-zinc-700 leading-none text-center flex gap-x-2 gap-y-2 flex-wrap  justify-center">
         {matchedWordsList.map(({ word, status }, index) => {
           return (
             <StoryWord

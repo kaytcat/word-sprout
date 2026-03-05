@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useEffect } from 'react';
 
 import classNames from 'classnames';
 
@@ -7,8 +7,24 @@ import AnimationSvg from '@/components/AnimationSvg';
 
 import styles from './index.module.css';
 
-const Success = ({ isLastPage }: { isLastPage: boolean }) => {
+const Success = ({
+  isLastPage,
+  onEnd,
+}: {
+  isLastPage: boolean;
+  onEnd: () => void;
+}) => {
   const id = 'success';
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      onEnd();
+    }, 1500);
+
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, [onEnd]);
 
   useSvgatorAnimation({
     id,

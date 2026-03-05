@@ -1,8 +1,3 @@
-.highlighted {
-  position: relative;
-  z-index: 0;
-}
-
 .success {
   position: absolute;
   z-index: 100;
@@ -25,19 +20,6 @@
     opacity: 1;
     background-color: white;
   }
-}
-
-.highlighted:before {
-  z-index: -1;
-  display: block;
-  position: absolute;
-  content: '';
-  top: 10px;
-  bottom: 5px;
-  right: -5px;
-  left: -5px;
-  border-radius: 10px;
-  background-color: var(--accent-primary);
 }
 
 .slash {

@@ -18,7 +18,7 @@ const ControlButton = ({
   if (href) {
     return (
       <Link
-        className={classNames(styles.button, 'px-6 py-2 text-lg')}
+        className={classNames(styles.button, 'px-4 sm:px-6 py-2 text-lg')}
         href={href}
         onClick={onClick}
       >
@@ -31,7 +31,7 @@ const ControlButton = ({
     <button
       type="button"
       aria-label={ariaLabel}
-      className={classNames(styles.button, 'px-6 py-2 text-lg')}
+      className={classNames(styles.button, 'px-4 sm:px-6 py-2 text-lg')}
       onClick={onClick}
     >
       {value}

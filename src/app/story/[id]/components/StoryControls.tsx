@@ -32,7 +32,7 @@ const StoryControls = ({
   }
 
   return (
-    <nav className="flex justify-between whitespace-nowrap gap-5 w-full z10 left-0 py-5 text-2xl">
+    <nav className="flex justify-between whitespace-nowrap gap-1 sm:gap-5 w-full z10 left-0 py-5 text-2xl">
       <ControlButton onClick={onPrevPage} value="◀ Back" />
       <div className="flex gap-2 justify-center w-full">
         <ControlButton href="/stories" ariaLabel="Back to stories" value="◼" />

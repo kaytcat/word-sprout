@@ -1,8 +1,6 @@
 import { memo } from 'react';
 import classNames from 'classnames';
 
-import styles from './index.module.css';
-
 interface StoryWordProps {
   word: string;
   highlightedStatus?: 'matched' | 'unmatched' | 'skipped';
@@ -14,25 +12,15 @@ const StoryWord = ({
   highlightedStatus = 'unmatched',
   showTrailingSpace = false,
 }: StoryWordProps) => {
-  const getHighlightedStatusClass = (
-    status: StoryWordProps['highlightedStatus'],
-  ) => {
-    switch (status) {
-      case 'matched':
-        return styles.highlighted;
-      case 'unmatched':
-        return '';
-      case 'skipped':
-        return styles.highlighted;
-      default:
-        return '';
-    }
-  };
-
   return (
-    <span>
+    <span className="px-1 py-3 relative rounded-lg overflow-hidden">
       <span
-        className={classNames(getHighlightedStatusClass(highlightedStatus))}
+        className={classNames(
+          "before:block before:absolute before:inset-0 before:-z-1 before:content-['']",
+          {
+            'before:bg-(--accent-primary)': highlightedStatus !== 'unmatched',
+          },
+        )}
       >
         {word}
       </span>

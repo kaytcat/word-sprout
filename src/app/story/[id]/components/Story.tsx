@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, use, Suspense } from 'react';
+import { useEffect, useRef, use } from 'react';
 
 import Page from './Page';
 import StoryCard from './StoryCard';
@@ -38,6 +38,7 @@ const Story = ({ story }: { story: Promise<StoryProps> }) => {
     analyser,
     isListening,
   } = useSpeechToText();
+
   useEffect(() => {
     if (startedRef.current) return;
     startedRef.current = true;
@@ -50,13 +51,7 @@ const Story = ({ story }: { story: Promise<StoryProps> }) => {
 
     resetSpokenText();
 
-    if (!delay) {
-      return incrementPage();
-    }
-
-    setTimeout(() => {
-      incrementPage();
-    }, 2000);
+    incrementPage();
   };
 
   const handlePrevPage = () => {
@@ -86,20 +81,12 @@ const Story = ({ story }: { story: Promise<StoryProps> }) => {
   return (
     <>
       <StoryCard>
-        {readingState === 'completed' && <Success isLastPage={lastPage} />}
-        <Page
-          slot="A"
-          spokenText={spokenText}
-          onAllWordsRead={() => handleNextPage(true)}
-          page={getPage('A')}
-        />
+        {readingState === 'completed' && (
+          <Success isLastPage={lastPage} onEnd={handleNextPage} />
+        )}
+        <Page slot="A" spokenText={spokenText} page={getPage('A')} />
 
-        <Page
-          slot="B"
-          spokenText={spokenText}
-          onAllWordsRead={() => handleNextPage(true)}
-          page={getPage('B')}
-        />
+        <Page slot="B" spokenText={spokenText} page={getPage('B')} />
 
         <div className="absolute bottom-18 left-0 w-full z-0">
           <BarVisualization analyser={analyser} isListening={isListening} />
