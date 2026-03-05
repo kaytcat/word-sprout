@@ -10,7 +10,6 @@ interface useSpeechToTextReturn {
   resetSpokenText: () => void;
   spokenText: string[];
   isListening: boolean;
-  errors: string;
 }
 
 // Validate server messages
@@ -20,8 +19,6 @@ const serverMessageSchema = z.object({
 });
 
 const useSpeechToText = (): useSpeechToTextReturn => {
-  // debugging
-  const [errors, setErrors] = useState<string>('');
   // batching state
   const floatQueueRef = useRef<Float32Array[]>([]);
   const queuedSamplesRef = useRef(0);
@@ -177,7 +174,6 @@ const useSpeechToText = (): useSpeechToTextReturn => {
       socketRef.current = ws;
     } catch (err) {
       console.error('Microphone access error:', err);
-      setErrors((prev) => `${prev}\nMicrophone access error: ${err}`);
     }
   }, []);
 
@@ -256,7 +252,6 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     spokenText,
     resetSpokenText,
     isListening,
-    errors,
   };
 };
 
