@@ -36,7 +36,7 @@ export default async function StoryPage({
   const story = getStory(id);
 
   return (
-    <section className="h-[calc(100vh)] sm:mx-auto w-full px-5 sm:max-w-9/12 md:max-w-6/12 gap-5 flex flex-col items-center justify-center">
+    <section className="min-h-[calc(100vh-56px)] sm:mx-auto w-full px-5 sm:max-w-9/12 md:max-w-6/12 pt-5 gap-y-2 flex flex-col items-center justify-center">
       <Suspense fallback={<LoadingStory />}>
         <Story story={story} />
       </Suspense>
