@@ -37,6 +37,7 @@ const Story = ({ story }: { story: Promise<StoryProps> }) => {
     resetSpokenText,
     analyser,
     isListening,
+    errors,
   } = useSpeechToText();
 
   useEffect(() => {
@@ -92,6 +93,7 @@ const Story = ({ story }: { story: Promise<StoryProps> }) => {
           <BarVisualization analyser={analyser} isListening={isListening} />
         </div>
       </StoryCard>
+      {errors && <div className="text-red-500">{errors}</div>}
       <StoryControls
         lastPage={lastPage}
         onNextPage={handleNextPage}

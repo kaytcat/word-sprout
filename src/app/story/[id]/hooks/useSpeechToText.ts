@@ -10,6 +10,7 @@ interface useSpeechToTextReturn {
   resetSpokenText: () => void;
   spokenText: string[];
   isListening: boolean;
+  errors: string;
 }
 
 // Validate server messages
@@ -19,6 +20,8 @@ const serverMessageSchema = z.object({
 });
 
 const useSpeechToText = (): useSpeechToTextReturn => {
+  // debugging
+  const [errors, setErrors] = useState<string>('');
   // batching state
   const floatQueueRef = useRef<Float32Array[]>([]);
   const queuedSamplesRef = useRef(0);
@@ -39,138 +42,143 @@ const useSpeechToText = (): useSpeechToTextReturn => {
   };
 
   const startListening = useCallback(async () => {
-    setIsListening(true);
+    try {
+      setIsListening(true);
 
-    if (audioContextRef.current?.state === 'running') return;
-    if (socketRef.current?.readyState === WebSocket.OPEN) return;
+      if (audioContextRef.current?.state === 'running') return;
+      if (socketRef.current?.readyState === WebSocket.OPEN) return;
 
-    setSpokenText([]);
+      setSpokenText([]);
 
-    // Prompt user for permission to use mic - produces an audio stream
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        noiseSuppression: false,
-        echoCancellation: true,
-        autoGainControl: true,
-      },
-    });
-    streamRef.current = stream;
+      // Prompt user for permission to use mic - produces an audio stream
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          noiseSuppression: false,
+          echoCancellation: true,
+          autoGainControl: true,
+        },
+      });
+      streamRef.current = stream;
 
-    const audioContext = new AudioContext({
-      sampleRate: 16000,
-    });
-    audioContextRef.current = audioContext;
+      const audioContext = new AudioContext({
+        sampleRate: 16000,
+      });
+      audioContextRef.current = audioContext;
 
-    // Add the worklet module first
-    await audioContext.audioWorklet.addModule('/pcm-processor.js');
-    await audioContext.resume(); // Try to remove this..
+      // Add the worklet module first
+      await audioContext.audioWorklet.addModule('/pcm-processor.js');
+      await audioContext.resume(); // Try to remove this..
 
-    // Create the worklet node
-    const worklet = new AudioWorkletNode(audioContext, 'pcm-processor');
-    workletRef.current = worklet;
+      // Create the worklet node
+      const worklet = new AudioWorkletNode(audioContext, 'pcm-processor');
+      workletRef.current = worklet;
 
-    // Creates a new audio source node object which can be used by the AudioWorklets to process to PCM format
-    const source = audioContext.createMediaStreamSource(stream);
-    sourceRef.current = source;
+      // Creates a new audio source node object which can be used by the AudioWorklets to process to PCM format
+      const source = audioContext.createMediaStreamSource(stream);
+      sourceRef.current = source;
 
-    // Setup analyser node
-    const analyserNode = audioContext.createAnalyser();
-    analyserNode.fftSize = 1024;
-    analyserNode.smoothingTimeConstant = 0.8;
-    source.connect(analyserNode);
-    setAnalyser(analyserNode);
+      // Setup analyser node
+      const analyserNode = audioContext.createAnalyser();
+      analyserNode.fftSize = 1024;
+      analyserNode.smoothingTimeConstant = 0.8;
+      source.connect(analyserNode);
+      setAnalyser(analyserNode);
 
-    source.connect(worklet);
+      source.connect(worklet);
 
-    const { ticket } = await fetch('/api/ws-ticket').then((r) => r.json());
-    const wsUrl = process.env.NEXT_PUBLIC_WS_URL;
-    if (!wsUrl) {
-      throw new Error('Missing NEXT_PUBLIC_WS_URL');
-    }
+      const { ticket } = await fetch('/api/ws-ticket').then((r) => r.json());
+      const wsUrl = process.env.NEXT_PUBLIC_WS_URL;
+      if (!wsUrl) {
+        throw new Error('Missing NEXT_PUBLIC_WS_URL');
+      }
 
-    const ws = new WebSocket(`${wsUrl}?ticket=${encodeURIComponent(ticket)}`);
-    ws.binaryType = 'arraybuffer'; // important for sending raw PCM
+      const ws = new WebSocket(`${wsUrl}?ticket=${encodeURIComponent(ticket)}`);
+      ws.binaryType = 'arraybuffer'; // important for sending raw PCM
 
-    ws.onopen = () => {
-      console.log('WebSocket connected');
+      ws.onopen = () => {
+        console.log('WebSocket connected');
 
-      // clear batching buffers when (re)connecting
-      floatQueueRef.current = [];
-      queuedSamplesRef.current = 0;
+        // clear batching buffers when (re)connecting
+        floatQueueRef.current = [];
+        queuedSamplesRef.current = 0;
 
-      ws.send(
-        JSON.stringify({
-          type: 'config',
-          sampleRate: audioContext.sampleRate,
-        }),
-      );
+        ws.send(
+          JSON.stringify({
+            type: 'config',
+            sampleRate: audioContext.sampleRate,
+          }),
+        );
 
-      console.log('Config sent starting audio stream.');
+        console.log('Config sent starting audio stream.');
 
-      // Listen for messages from the worklet (PCM float32 chunks)
-      worklet.port.onmessage = (event) => {
-        const { speaking, samples } = event.data as {
-          speaking: boolean;
-          samples: Float32Array;
-        };
+        // Listen for messages from the worklet (PCM float32 chunks)
+        worklet.port.onmessage = (event) => {
+          const { speaking, samples } = event.data as {
+            speaking: boolean;
+            samples: Float32Array;
+          };
 
-        if (!speaking || socketRef.current?.readyState !== WebSocket.OPEN) {
-          return;
-        }
-
-        // batch 8ms chunks into ~40ms chunks before sending
-        floatQueueRef.current.push(samples);
-        queuedSamplesRef.current += samples.length;
-
-        while (queuedSamplesRef.current >= TARGET_SAMPLES) {
-          const out = new Float32Array(TARGET_SAMPLES);
-          let offset = 0;
-
-          while (offset < TARGET_SAMPLES) {
-            const head = floatQueueRef.current[0];
-            const need = TARGET_SAMPLES - offset;
-
-            if (head.length <= need) {
-              out.set(head, offset);
-              offset += head.length;
-              floatQueueRef.current.shift();
-            } else {
-              out.set(head.subarray(0, need), offset);
-              floatQueueRef.current[0] = head.subarray(need);
-              offset += need;
-            }
+          if (!speaking || socketRef.current?.readyState !== WebSocket.OPEN) {
+            return;
           }
 
-          socketRef.current.send(out.buffer);
-          queuedSamplesRef.current -= TARGET_SAMPLES;
+          // batch 8ms chunks into ~40ms chunks before sending
+          floatQueueRef.current.push(samples);
+          queuedSamplesRef.current += samples.length;
+
+          while (queuedSamplesRef.current >= TARGET_SAMPLES) {
+            const out = new Float32Array(TARGET_SAMPLES);
+            let offset = 0;
+
+            while (offset < TARGET_SAMPLES) {
+              const head = floatQueueRef.current[0];
+              const need = TARGET_SAMPLES - offset;
+
+              if (head.length <= need) {
+                out.set(head, offset);
+                offset += head.length;
+                floatQueueRef.current.shift();
+              } else {
+                out.set(head.subarray(0, need), offset);
+                floatQueueRef.current[0] = head.subarray(need);
+                offset += need;
+              }
+            }
+
+            socketRef.current.send(out.buffer);
+            queuedSamplesRef.current -= TARGET_SAMPLES;
+          }
+        };
+      };
+
+      // Handle messages from server
+      ws.onmessage = (event: MessageEvent) => {
+        try {
+          const parsed = JSON.parse(event.data);
+          const validated = serverMessageSchema.parse(parsed);
+
+          const text = validated.text;
+          if (!text) return;
+          setSpokenText((prev: string[]) => {
+            const results = mergeOverlap(prev, text.split(' '));
+            return results;
+          });
+        } catch (err) {
+          console.error('Invalid message from server:', err);
         }
       };
-    };
 
-    // Handle messages from server
-    ws.onmessage = (event: MessageEvent) => {
-      try {
-        const parsed = JSON.parse(event.data);
-        const validated = serverMessageSchema.parse(parsed);
+      // Handle errors
+      ws.onerror = (err) => console.error('socketRef error:', err);
+      ws.onclose = (err) => {
+        console.log('WS closed.', err);
+      };
 
-        const text = validated.text;
-        if (!text) return;
-        setSpokenText((prev: string[]) => {
-          const results = mergeOverlap(prev, text.split(' '));
-          return results;
-        });
-      } catch (err) {
-        console.error('Invalid message from server:', err);
-      }
-    };
-
-    // Handle errors
-    ws.onerror = (err) => console.error('socketRef error:', err);
-    ws.onclose = (err) => {
-      console.log('WS closed.', err);
-    };
-
-    socketRef.current = ws;
+      socketRef.current = ws;
+    } catch (err) {
+      console.error('Microphone access error:', err);
+      setErrors((prev) => `${prev}\nMicrophone access error: ${err}`);
+    }
   }, []);
 
   const stopListening = useCallback(async () => {
@@ -248,6 +256,7 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     spokenText,
     resetSpokenText,
     isListening,
+    errors,
   };
 };
 
