@@ -186,8 +186,10 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     queuedSamplesRef.current = 0;
 
     // Stop audio
-    streamRef.current?.getTracks().forEach((t) => t.stop());
-    streamRef.current = null;
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+    }
 
     // Clean up AudioWorklet
     sourceRef.current?.disconnect();
@@ -197,25 +199,27 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     // Suspend audio context
     if (audioContextRef.current?.state === 'running') {
       await audioContextRef.current.close();
+
       audioContextRef.current = null;
     }
 
-    // Close socket if you want
     socketRef.current?.close();
   }, []);
 
-  const forceStopListening = () => {
+  const forceStopListening = async () => {
+    await stopListening();
     setIsListening(false);
-    stopListening();
   };
 
   useEffect(() => {
     if (!isListening) return;
-    const pause = () => stopListening();
+    const pause = async () => {
+      await stopListening();
+    };
 
-    const resume = () => {
+    const resume = async () => {
       // Only resume if the tab is actually visible
-      if (!document.hidden) startListening();
+      if (!document.hidden) await startListening();
     };
 
     const onVisibility = () => {
@@ -229,12 +233,11 @@ const useSpeechToText = (): useSpeechToTextReturn => {
     window.addEventListener('pagehide', pause);
 
     return () => {
-      stopListening();
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('blur', pause);
       window.removeEventListener('focus', resume);
       window.removeEventListener('pagehide', pause);
-      pause();
+      stopListening();
     };
   }, [startListening, stopListening, isListening]);
 
