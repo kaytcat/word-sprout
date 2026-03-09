@@ -1,0 +1,41 @@
+.waveBar {
+  width: 8px;
+  border-radius: 999px;
+  transform-origin: bottom;
+  background: linear-gradient(to right, #c5e57c, #fde876, #91cdd6);
+  background-size: 200px 100%;
+  filter: blur(0.1px);
+  opacity: 0.9;
+  transition: height 50ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.waveBar:before {
+  content: '';
+  width: 8px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: red;
+  background: linear-gradient(to right, #c5e57c, #fde876, #91cdd6);
+  background-size: 200px 100%;
+  background-position: inherit;
+  filter: blur(4px);
+  position: absolute;
+  bottom: -3px;
+  transition: height 50ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.waveBar.quiet:before {
+  background: #e1e1e1;
+}
+
+.waveBar.quiet {
+  background: #e1e1e1;
+}
+
+.baseBar {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #e1e1e1;
+}
