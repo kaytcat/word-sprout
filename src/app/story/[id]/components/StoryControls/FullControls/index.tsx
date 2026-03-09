@@ -1,7 +1,7 @@
 import ControlButton from '@/components/ControlButton/ControlButton';
 import classNames from 'classnames';
 
-import styles from '../index.module.css';
+import styles from './index.module.css';
 
 const FullControls = ({
   onPrevPage,
