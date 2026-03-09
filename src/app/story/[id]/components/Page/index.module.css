@@ -1,0 +1,70 @@
+.page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.page:not(.visible) {
+  transform: translateX(200%);
+}
+
+.page.animateIn {
+  animation: slideInLeft 0.5s forwards;
+}
+
+.page.visible.animateIn.reverseAnimation {
+  animation: slideInRight 0.5s forwards;
+}
+
+.page.animateOut {
+  animation: slideOutLeft 0.5s forwards;
+}
+
+.page.animateOut.reverseAnimation {
+  animation: slideOutRight 0.5s forwards;
+}
+
+@keyframes slideOutLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-200%);
+  }
+}
+
+@keyframes slideInLeft {
+  0% {
+    visibility: visible;
+    transform: translateX(200%);
+  }
+  1% {
+    visibility: visible;
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutRight {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes slideInRight {
+  0% {
+    visibility: visible;
+    transform: translateX(-200%);
+  }
+  1% {
+    visibility: visible;
+  }
+  100% {
+    transform: translateX(0);
+  }
+}

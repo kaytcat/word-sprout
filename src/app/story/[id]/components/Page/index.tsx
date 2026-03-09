@@ -4,9 +4,9 @@ import classNames from 'classnames';
 import useSvgatorAnimation from '@/app/hooks/useSvgatorAnimation';
 import { usePageStore } from '@/app/providers/pages-store-provider';
 import AnimationSvg from '@/components/AnimationSvg';
-import StoryWord from './StoryWord';
-
 import { StoryItem, MatchedWordsProps } from '@/lib/story/types';
+
+import StoryWord from '../StoryWord';
 
 import styles from './index.module.css';
 

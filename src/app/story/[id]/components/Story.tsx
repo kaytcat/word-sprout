@@ -25,6 +25,7 @@ const Story = ({ story }: { story: Promise<StoryProps> }) => {
     readingState,
     restart,
   } = usePageStore((state) => state);
+
   const startedRef = useRef(false);
   const isFirstPage = (p: number) => p === 0;
   const isLastPage = (p: number) => p === pages.length - 1;
@@ -46,18 +47,15 @@ const Story = ({ story }: { story: Promise<StoryProps> }) => {
     restart();
   }, []);
 
-  const handleNextPage = (delay = false) => {
+  const handleNextPage = () => {
     if (isLastPage(currentPage)) return;
-
     resetSpokenText();
-
     incrementPage();
   };
 
   const handlePrevPage = () => {
     if (isFirstPage(currentPage)) return;
     resetSpokenText();
-
     decrementPage();
   };
 
