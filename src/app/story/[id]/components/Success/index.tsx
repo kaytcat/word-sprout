@@ -1,30 +1,25 @@
 import { memo, useEffect } from 'react';
-
 import classNames from 'classnames';
 
+import { usePageStore } from '@/app/providers/pages-store-provider';
 import useSvgatorAnimation from '@/app/hooks/useSvgatorAnimation';
 import AnimationSvg from '@/components/AnimationSvg';
 
 import styles from './index.module.css';
 
-const Success = ({
-  isLastPage,
-  onEnd,
-}: {
-  isLastPage: boolean;
-  onEnd: () => void;
-}) => {
+const Success = () => {
   const id = 'success';
+  const { isLastPage, incrementPage } = usePageStore((state) => state);
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
-      onEnd();
+      incrementPage();
     }, 1500);
 
     return () => {
       clearTimeout(timeoutId);
     };
-  }, [onEnd]);
+  }, [incrementPage]);
 
   useSvgatorAnimation({
     id,

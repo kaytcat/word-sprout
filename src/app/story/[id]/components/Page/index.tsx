@@ -67,6 +67,7 @@ const Page = ({
   useEffect(() => {
     if (!timeoutRef.current && allWordsRead) {
       timeoutRef.current = setTimeout(() => {
+        // Delay success until final animation completes
         setReadingState('completed');
         timeoutRef.current = null;
       }, 1500);
