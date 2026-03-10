@@ -13,8 +13,8 @@ import { usePageStore } from '@/app/providers/pages-store-provider';
 import { StoryProps } from '@/lib/story/types';
 
 const Story = ({ story }: { story: Promise<StoryProps> }) => {
+  const startedRef = useRef(false);
   const { story: pages } = use(story);
-
   const {
     prevPage,
     activeSlot,
@@ -23,10 +23,6 @@ const Story = ({ story }: { story: Promise<StoryProps> }) => {
     readingState,
     setTotalPages,
   } = usePageStore((state) => state);
-
-  const startedRef = useRef(false);
-  const lastPage = currentPage === pages.length - 1;
-
   const {
     spokenText,
     startListening,

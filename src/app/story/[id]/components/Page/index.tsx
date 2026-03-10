@@ -1,11 +1,12 @@
-import { useEffect, useRef, memo } from 'react';
+import { useEffect, useRef, memo, useMemo } from 'react';
 import classNames from 'classnames';
 
 import useSvgatorAnimation from '@/app/hooks/useSvgatorAnimation';
 import { usePageStore } from '@/app/providers/pages-store-provider';
 import AnimationSvg from '@/components/AnimationSvg';
-import { StoryItem, MatchedWordsProps } from '@/lib/story/types';
+import { StoryItem } from '@/lib/story/types';
 
+import { createWordsList, updateMatchedWords } from './helpers';
 import StoryWord from '../StoryWord';
 
 import styles from './index.module.css';
@@ -31,33 +32,9 @@ const Page = ({
   const active = slot === activeSlot;
   const { text, imageSrc, imageLabel, pauseAt } = page;
   const arrayOfText = text.split(' ');
-  const listOfWords = text
-    .replace('.', '')
-    .toLowerCase()
-    .split(' ')
-    .map(
-      (word): MatchedWordsProps => ({
-        word,
-        status: 'unmatched',
-      }),
-    );
-
+  const wordsToMatch = useMemo(() => createWordsList(text), [text]);
   const matchedWordsList = active
-    ? spokenText.reduce((acc: MatchedWordsProps[], text) => {
-        const matchedIndex = acc.findIndex(
-          ({ word, status }) => word === text && status === 'unmatched',
-        );
-        if (matchedIndex !== -1) {
-          acc[matchedIndex].status = 'matched';
-          acc = acc.map((item, index) => {
-            if (index < matchedIndex && item.status === 'unmatched') {
-              return { ...item, status: 'skipped' };
-            }
-            return item;
-          });
-        }
-        return acc;
-      }, listOfWords)
+    ? updateMatchedWords(wordsToMatch, spokenText)
     : [];
 
   const allWordsRead = active
@@ -94,12 +71,10 @@ const Page = ({
         'flex p-10 pb-30 flex-col w-full h-full z-1',
         styles.page,
         {
-          [styles.visible]: activeSlot === slot,
+          [styles.visible]: active,
           [styles.reverseAnimation]: direction !== 'next',
-          [styles.animateOut]:
-            animationState === 'animating' && activeSlot !== slot,
-          [styles.animateIn]:
-            animationState === 'animating' && activeSlot === slot,
+          [styles.animateOut]: animationState === 'animating' && !active,
+          [styles.animateIn]: animationState === 'animating' && active,
         },
       )}
     >
