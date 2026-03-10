@@ -8,29 +8,21 @@ import StoryControls from './StoryControls';
 import BarVisualization from './BarVisualization';
 
 import useSpeechToText from '../hooks/useSpeechToText';
-import { usePageStore } from '@/app/providers/pages-store-provider';
 
+import { usePageStore } from '@/app/providers/pages-store-provider';
 import { StoryProps } from '@/lib/story/types';
 
 const Story = ({ story }: { story: Promise<StoryProps> }) => {
+  const startedRef = useRef(false);
   const { story: pages } = use(story);
-
   const {
     prevPage,
     activeSlot,
     animationState,
-    decrementPage,
-    incrementPage,
     currentPage,
     readingState,
-    restart,
+    setTotalPages,
   } = usePageStore((state) => state);
-
-  const startedRef = useRef(false);
-  const isFirstPage = (p: number) => p === 0;
-  const isLastPage = (p: number) => p === pages.length - 1;
-  const lastPage = currentPage === pages.length - 1;
-
   const {
     spokenText,
     startListening,
@@ -43,21 +35,14 @@ const Story = ({ story }: { story: Promise<StoryProps> }) => {
   useEffect(() => {
     if (startedRef.current) return;
     startedRef.current = true;
+    setTotalPages(pages.length);
     startListening();
-    restart();
   }, []);
 
-  const handleNextPage = () => {
-    if (isLastPage(currentPage)) return;
+  useEffect(() => {
     resetSpokenText();
-    incrementPage();
-  };
-
-  const handlePrevPage = () => {
-    if (isFirstPage(currentPage)) return;
-    resetSpokenText();
-    decrementPage();
-  };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentPage]);
 
   const handlePauseMic = () => {
     if (isListening) {
@@ -79,9 +64,7 @@ const Story = ({ story }: { story: Promise<StoryProps> }) => {
   return (
     <>
       <StoryCard>
-        {readingState === 'completed' && (
-          <Success isLastPage={lastPage} onEnd={handleNextPage} />
-        )}
+        {readingState === 'completed' && <Success />}
         <Page slot="A" spokenText={spokenText} page={getPage('A')} />
 
         <Page slot="B" spokenText={spokenText} page={getPage('B')} />
@@ -90,13 +73,7 @@ const Story = ({ story }: { story: Promise<StoryProps> }) => {
           <BarVisualization analyser={analyser} isListening={isListening} />
         </div>
       </StoryCard>
-      <StoryControls
-        lastPage={lastPage}
-        onNextPage={handleNextPage}
-        onPrevPage={handlePrevPage}
-        onPauseMic={handlePauseMic}
-        isListening={isListening}
-      />
+      <StoryControls onPauseMic={handlePauseMic} isListening={isListening} />
     </>
   );
 };

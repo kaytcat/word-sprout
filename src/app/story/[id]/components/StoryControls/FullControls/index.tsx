@@ -1,22 +1,21 @@
-import ControlButton from '@/components/ControlButton/ControlButton';
 import classNames from 'classnames';
+
+import { usePageStore } from '@/app/providers/pages-store-provider';
+import ControlButton from '@/components/ControlButton/ControlButton';
 
 import styles from './index.module.css';
 
 const FullControls = ({
-  onPrevPage,
-  onNextPage,
   onPauseMic,
   isListening,
 }: {
-  onPrevPage: () => void;
-  onNextPage: () => void;
   onPauseMic: () => void;
   isListening: boolean;
 }) => {
+  const { incrementPage, decrementPage } = usePageStore((state) => state);
   return (
     <>
-      <ControlButton onClick={onPrevPage} value="◀ Back" />
+      <ControlButton onClick={decrementPage} value="◀ Back" />
       <div className="flex gap-2 justify-center w-full">
         <ControlButton href="/stories" ariaLabel="Back to stories" value="◼" />
 
@@ -37,7 +36,7 @@ const FullControls = ({
           }
         />
       </div>
-      <ControlButton onClick={() => onNextPage()} value="Next ▶" />
+      <ControlButton onClick={incrementPage} value="Next ▶" />
     </>
   );
 };
