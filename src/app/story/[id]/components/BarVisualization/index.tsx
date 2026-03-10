@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
+import { useEffect, useRef, useState } from 'react';
 import { useMicrophoneVisualizer } from '../../hooks/useMicrophoneVisualizer';
 import styles from './index.module.css';
 
@@ -103,8 +103,8 @@ export function BarVisualization({ isListening, analyser, bars = 24 }: Props) {
                 [styles.quiet]: isQuiet || !isListening,
               })}
               style={{
-                height: `${height}px`,
                 backgroundPosition: `${percent}% 0`,
+                height: `${height}px`,
               }}
             />
           );

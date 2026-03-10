@@ -1,15 +1,15 @@
 'use client';
 
-import AnimationSvg from '@/components/AnimationSvg';
-import useSvgatorAnimation from '@/app/hooks/useSvgatorAnimation';
 import Link from 'next/link';
+import useSvgatorAnimation from '@/app/hooks/useSvgatorAnimation';
+import AnimationSvg from '@/components/AnimationSvg';
 
 const Logo = () => {
   const id = 'word-sprout-logo';
 
   useSvgatorAnimation({
-    id,
     animateOn: 'hover',
+    id,
     onClick: '/',
   });
 
@@ -19,7 +19,7 @@ const Logo = () => {
         <AnimationSvg
           id={id}
           name="logo"
-          styles={{ width: 40, height: 40 }}
+          styles={{ height: 40, width: 40 }}
           label="Word Sprout Logo"
         />
         <h1 className="pl-2 text-2xl font-black focus:outline-2">

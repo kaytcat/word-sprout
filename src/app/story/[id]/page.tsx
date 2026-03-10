@@ -1,9 +1,9 @@
-import { Suspense } from 'react';
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 
-import Story from './components/Story';
 import getStory from '@/app/lib/story/getStory';
 import LoadingStory from './components/LoadingStory';
+import Story from './components/Story';
 
 export async function generateMetadata({
   params,
@@ -15,14 +15,14 @@ export async function generateMetadata({
   const title = story?.title || 'Story';
 
   return {
-    title: `${title} | Word Sprout`,
     description: `Read "${title}" with interactive storytelling on Word Sprout. Make reading fun!`,
     openGraph: {
-      title: `${title} | Word Sprout`,
       description: `Read and learn "${title}" with Word Sprout`,
-      type: 'website',
       images: [{ url: story?.cover || '/og-image.png' }],
+      title: `${title} | Word Sprout`,
+      type: 'website',
     },
+    title: `${title} | Word Sprout`,
   };
 }
 

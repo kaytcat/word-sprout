@@ -1,6 +1,6 @@
 import classNames from 'classnames';
-import styles from './index.module.css';
 import Link from 'next/link';
+import styles from './index.module.css';
 
 interface ControlButtonProps {
   ariaLabel?: string;

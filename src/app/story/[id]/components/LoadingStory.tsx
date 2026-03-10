@@ -1,5 +1,5 @@
-import StoryCard from './StoryCard';
 import Skeleton from '@/components/Skeleton';
+import StoryCard from './StoryCard';
 
 const LoadingStory = () => {
   return (

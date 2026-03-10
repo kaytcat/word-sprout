@@ -14,8 +14,8 @@ interface useSpeechToTextReturn {
 
 // Validate server messages
 const serverMessageSchema = z.object({
-  type: z.string(),
   text: z.string().optional(),
+  type: z.string(),
 });
 
 const useSpeechToText = (): useSpeechToTextReturn => {
@@ -50,9 +50,9 @@ const useSpeechToText = (): useSpeechToTextReturn => {
       // Prompt user for permission to use mic - produces an audio stream
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
-          noiseSuppression: false,
-          echoCancellation: true,
           autoGainControl: true,
+          echoCancellation: true,
+          noiseSuppression: false,
         },
       });
       streamRef.current = stream;
@@ -101,8 +101,8 @@ const useSpeechToText = (): useSpeechToTextReturn => {
 
         ws.send(
           JSON.stringify({
-            type: 'config',
             sampleRate: audioContext.sampleRate,
+            type: 'config',
           }),
         );
 
@@ -247,11 +247,11 @@ const useSpeechToText = (): useSpeechToTextReturn => {
 
   return {
     analyser,
-    startListening,
     forceStopListening,
-    spokenText,
-    resetSpokenText,
     isListening,
+    resetSpokenText,
+    spokenText,
+    startListening,
   };
 };
 

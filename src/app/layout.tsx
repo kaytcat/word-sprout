@@ -1,6 +1,6 @@
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
 import { Lexend, Nunito } from 'next/font/google';
-import { Analytics } from '@vercel/analytics/next';
 
 import Logo from '@/components/layout/Logo';
 import NavBar from '@/components/NavBar';
@@ -9,21 +9,19 @@ import { PageStoreProvider } from './providers/pages-store-provider';
 import '../styles/globals.css';
 
 const lexend = Lexend({
-  variable: '--font-lexend',
   subsets: ['latin'],
+  variable: '--font-lexend',
 });
 
 const nunito = Nunito({
-  variable: '--font-nunito',
   subsets: ['latin'],
+  variable: '--font-nunito',
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('http://localhost:3000'),
-  title: 'Word Sprout - Interactive Phonics Stories for Early Readers',
+  authors: [{ name: 'Word Sprout' }],
   description:
     'Word Sprout helps preschool and early elementary children learn to read with interactive phonics stories, word-by-word highlighting, and real-time animations.',
-  robots: 'noindex, nofollow',
   keywords: [
     'early reading',
     'phonics',
@@ -41,19 +39,21 @@ export const metadata: Metadata = {
     'speech to text',
     'word highlighting',
   ],
-  authors: [{ name: 'Word Sprout' }],
+  metadataBase: new URL('http://localhost:3000'),
   openGraph: {
-    title: 'Word Sprout',
     description: 'Interactive storytelling for kids',
-    type: 'website',
+    images: [{ height: 600, url: '/og-image.png', width: 1200 }],
     siteName: 'Word Sprout',
-    images: [{ url: '/og-image.png', width: 1200, height: 600 }],
+    title: 'Word Sprout',
+    type: 'website',
   },
+  robots: 'noindex, nofollow',
+  title: 'Word Sprout - Interactive Phonics Stories for Early Readers',
   twitter: {
     card: 'summary_large_image',
-    title: 'Word Sprout',
     description: 'Learn to read with interactive storytelling',
     images: ['/og-image.png'],
+    title: 'Word Sprout',
   },
 };
 

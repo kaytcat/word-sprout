@@ -12,8 +12,8 @@ export const createWordsList = (text: string): MatchedWordsProps[] => {
     .split(' ')
     .map(
       (word): MatchedWordsProps => ({
-        word,
         status: 'unmatched',
+        word,
       }),
     );
 };

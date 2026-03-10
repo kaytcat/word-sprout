@@ -1,10 +1,10 @@
 'use client';
 
-import Link from 'next/link';
 import Image from 'next/image';
+import Link from 'next/link';
 
-import AnimationSvg from '@/components/AnimationSvg';
 import useSvgatorAnimation from '@/app/hooks/useSvgatorAnimation';
+import AnimationSvg from '@/components/AnimationSvg';
 
 import { StoryItem } from '@/lib/stories/types';
 
@@ -12,8 +12,8 @@ const Story = ({ story }: { story: StoryItem }) => {
   const { id, label, src, title } = story;
 
   useSvgatorAnimation({
-    id,
     animateOn: 'hover',
+    id,
     onClick: `/story/${id}`,
   });
 
@@ -24,7 +24,7 @@ const Story = ({ story }: { story: StoryItem }) => {
           id={id}
           name={src}
           label={label}
-          styles={{ width: '100%', height: '100%' }}
+          styles={{ height: '100%', width: '100%' }}
         />
       </div>
       <Link

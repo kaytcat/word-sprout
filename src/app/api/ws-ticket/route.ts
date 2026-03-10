@@ -28,5 +28,5 @@ export async function GET() {
     .setSubject('anon')
     .sign(key);
 
-  return Response.json({ ticket, expiresAt: exp });
+  return Response.json({ expiresAt: exp, ticket });
 }
