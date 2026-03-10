@@ -1,5 +1,5 @@
 import { usePageStore } from '@/app/providers/pages-store-provider';
-import ControlButton from '@/components/ControlButton/ControlButton';
+import ControlButton from '@/components/ControlButton';
 
 const EndControls = () => {
   const { restart } = usePageStore((state) => state);
