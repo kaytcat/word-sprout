@@ -47,14 +47,13 @@ describe('ControlButton', () => {
 
     it('calls onClick handler when link is clicked', async () => {
       const handleClick = jest.fn();
-      const user = userEvent.setup();
 
       render(
         <ControlButton value="Navigate" href="/home" onClick={handleClick} />,
       );
 
       const link = screen.getByRole('link');
-      await user.click(link);
+      link.click();
 
       expect(handleClick).toHaveBeenCalledTimes(1);
     });
