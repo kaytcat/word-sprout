@@ -195,18 +195,20 @@ describe('Story Page', () => {
       );
     });
 
-    // Wait for final story animation to complete
-    act(() => {
-      jest.advanceTimersByTime(3000);
+    await waitFor(() => {
+      const lastWord = screen.queryAllByText('big.');
+      expect(lastWord[1]).toBeInTheDocument();
+      expect(Object.values(lastWord[1].classList).join('')).toContain(
+        '--accent-primary',
+      );
+    });
+
+    await act(async () => {
+      jest.advanceTimersByTime(1500);
     });
 
     await waitFor(() => {
       expect(screen.queryByTestId('success')).toBeInTheDocument();
-      const lastWord = screen.queryAllByText('big.');
-      // The words should be highlighted
-      expect(Object.values(lastWord[1].classList).join('')).toContain(
-        '--accent-primary',
-      );
     });
 
     // Wait for success animation to complete

@@ -53,9 +53,10 @@ const Page = ({
     return () => {
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
       }
     };
-  }, [allWordsRead, timeoutRef, setReadingState]);
+  }, [allWordsRead, setReadingState]);
 
   useSvgatorAnimation({
     animateOn: 'load',
