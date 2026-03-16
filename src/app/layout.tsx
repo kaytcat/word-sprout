@@ -2,8 +2,7 @@ import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
 import { Lexend, Nunito } from 'next/font/google';
 
-import Logo from '@/components/layout/Logo';
-import NavBar from '@/components/NavBar';
+import Header from '@/components/layout/Header';
 import { PageStoreProvider } from './providers/pages-store-provider';
 
 import '../styles/globals.css';
@@ -69,12 +68,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen flex flex-col">
         <PageStoreProvider>
-          <header className="sticky bg-white top-0 z-50 w-full items-center sm:bg-transparent">
-            <div className="px-6 sm:pt-4 pt-2 flex w-full items-center justify-between">
-              <Logo />
-              <NavBar />
-            </div>
-          </header>
+          <Header />
 
           <main className="relative bg-(--bg-default)">
             <svg
