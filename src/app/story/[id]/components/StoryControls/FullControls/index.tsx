@@ -36,7 +36,11 @@ const FullControls = ({
           }
         />
       </div>
-      <ControlButton onClick={incrementPage} value="Next ▶" />
+      <ControlButton
+        ariaLabel="Next page"
+        onClick={incrementPage}
+        value="Next ▶"
+      />
     </>
   );
 };

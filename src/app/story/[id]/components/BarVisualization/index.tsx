@@ -71,6 +71,7 @@ export function BarVisualization({ isListening, analyser, bars = 24 }: Props) {
   return (
     <>
       <div
+        data-testid="wave-bar"
         className="px-10 relative flex items-end justify-center h-10 gap-1.5"
         aria-hidden="true"
       >

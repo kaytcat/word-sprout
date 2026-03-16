@@ -80,13 +80,19 @@ const Page = ({
     >
       <div className="relative flex-1 min-h-0">
         <AnimationSvg
+          dataTestId={
+            active ? 'animation-svg-active' : 'animation-svg-inactive'
+          }
           id={imageSrc}
           name={imageSrc}
           label={imageLabel}
           styles={{ height: '100%', width: '100%' }}
         />
       </div>
-      <p className="shrink-0 m-0 text-6xl text-zinc-700 leading-none text-center flex gap-x-2 gap-y-2 flex-wrap  justify-center">
+      <p
+        data-testid={active ? 'story-words' : 'story-words-inactive'}
+        className="shrink-0 m-0 text-6xl text-zinc-700 leading-none text-center flex gap-x-2 gap-y-2 flex-wrap  justify-center"
+      >
         {matchedWordsList.map(({ word, status }, index) => {
           return (
             <StoryWord

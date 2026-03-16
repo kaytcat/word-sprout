@@ -5,7 +5,10 @@ const LoadingStory = () => {
   return (
     <>
       <StoryCard>
-        <div className="flex flex-col items-center gap-0 h-full">
+        <div
+          data-testid="loading-skeleton"
+          className="flex flex-col items-center gap-0 h-full"
+        >
           <div className="flex relative w-full h-full justify-center items-center flex-1 min-h-0">
             <div className="relative w-[60%] aspect-square  rounded-full overflow-hidden">
               <Skeleton />

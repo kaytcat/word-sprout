@@ -28,6 +28,7 @@ const Success = () => {
 
   return (
     <div
+      data-testid="success"
       className={classNames('flex flex-col p-5', styles.success, {
         [styles.final]: isLastPage,
       })}

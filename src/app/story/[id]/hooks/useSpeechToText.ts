@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 import mergeOverlap from '../utils/mergeOverlaps';
 
-interface useSpeechToTextReturn {
+export interface useSpeechToTextReturn {
   analyser: AnalyserNode | null;
   startListening: () => void;
   forceStopListening: () => void;
