@@ -56,6 +56,7 @@ export default defineConfig([
     'out/**',
     'build/**',
     'next-env.d.ts',
+    'jest.config.ts',
     'pnpm-lock.yaml', // optional: ignore lock files
   ]),
 ]);

@@ -31,6 +31,7 @@ const config: Config = {
     'src/**/*.{ts,tsx}',
     '!src/**/*.d.ts',
     '!src/**/index.test.{ts,tsx}',
+    '!src/**/types.ts',
   ],
 
   // The directory where Jest should output its coverage files
@@ -99,8 +100,8 @@ const config: Config = {
   // ],
 
   // A map from regular expressions to module names or to arrays of module names that allow to stub out resources with a single module
+
   moduleNameMapper: {
-    '^@/(.*)$': '<rootDir>/src/$1',
     '^@/assets/(.*)$': '<rootDir>/src/assets/$1',
     '^@/components/(.*)$': '<rootDir>/src/components/$1',
     '^@/lib/(.*)$': '<rootDir>/src/app/lib/$1',
@@ -108,10 +109,11 @@ const config: Config = {
     '^@/stores/(.*)$': '<rootDir>/src/app/stores/$1',
     '^@/styles/(.*)$': '<rootDir>/src/styles/$1',
     '^@/utils/(.*)$': '<rootDir>/src/utils/$1',
+    '^@/(.*)$': '<rootDir>/src/$1',
   },
 
   // An array of regexp pattern strings, matched against all module paths before considered 'visible' to the module loader
-  // modulePathIgnorePatterns: [],
+  modulePathIgnorePatterns: ['/types.ts/'],
 
   // Activates notifications for test results
   // notify: false,
