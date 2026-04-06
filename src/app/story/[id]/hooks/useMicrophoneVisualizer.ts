@@ -31,7 +31,7 @@ export function useMicrophoneVisualizer(analyser: AnalyserNode | null) {
       const rms = Math.sqrt(sum / bufferLength);
       // Clamp and slightly boost for kids voices
       const normalizedVolume = Math.min(rms * 2.5, 1);
-      // Apply a slight boost to the volume - * 4 is the gain
+      // Apply a slight boost to the volume - * 5 is the gain
       const boosted = Math.min(1, Math.pow(normalizedVolume * 5, 0.7));
 
       setLevel(boosted);
