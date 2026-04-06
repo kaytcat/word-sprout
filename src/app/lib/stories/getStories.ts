@@ -14,7 +14,20 @@ const indexPath = path.join(
 );
 
 export default async function getStories(): Promise<StoryItem[]> {
-  const raw = await fs.readFile(indexPath, 'utf-8');
+  try {
+    const raw = await fs.readFile(indexPath, 'utf-8');
+    return JSON.parse(raw) as StoryItem[];
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      throw new Error(`Failed to parse stories index: ${error.message}`);
+    }
 
-  return JSON.parse(raw) as StoryItem[];
+    if (error instanceof Error && error.message.includes('ENOENT')) {
+      throw new Error(`Stories index file not found at ${indexPath}`);
+    }
+
+    throw new Error(
+      `Failed to read stories: ${error instanceof Error ? error.message : 'Unknown error'}`,
+    );
+  }
 }
