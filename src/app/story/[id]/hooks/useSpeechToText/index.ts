@@ -1,5 +1,8 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
 
+import { useVisibilityListener } from '../useVisibilityListener';
+import { cleanupAudioResources } from './cleanup/cleanupAudioResources';
+import { cleanupSocket } from './cleanup/cleanupSocket';
 import { MessageEventHandler } from './handlers/messageEventHandler';
 import { onopenEventHandler } from './handlers/onopenEventHandler';
 import { setupAudioContext } from './setup/setupAudioContext';
@@ -16,10 +19,11 @@ export interface useSpeechToTextReturn {
 }
 
 const useSpeechToText = (): useSpeechToTextReturn => {
-  // batching state
+  // batching state refs
   const floatQueueRef = useRef<Float32Array[]>([]);
   const queuedSamplesRef = useRef(0);
 
+  // media stream refs
   const streamRef = useRef<MediaStream | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
   const sourceRef = useRef<MediaStreamAudioSourceNode | null>(null);
@@ -35,10 +39,14 @@ const useSpeechToText = (): useSpeechToTextReturn => {
   };
 
   const startListening = useCallback(async () => {
-    try {
-      if (audioContextRef.current?.state === 'running') return;
-      if (socketRef.current?.readyState === WebSocket.OPEN) return;
+    if (
+      audioContextRef.current?.state === 'running' ||
+      socketRef.current?.readyState === WebSocket.OPEN
+    ) {
+      return;
+    }
 
+    try {
       setIsListening(true);
       setSpokenText([]);
 
@@ -92,71 +100,27 @@ const useSpeechToText = (): useSpeechToTextReturn => {
 
   const stopListening = useCallback(async () => {
     setSpokenText([]);
-
-    // Tell server audio is finished
-    if (socketRef.current?.readyState === WebSocket.OPEN) {
-      socketRef.current.send(JSON.stringify({ type: 'endOfStream' }));
-    }
-
-    // clear batching buffers on stop
     floatQueueRef.current = [];
     queuedSamplesRef.current = 0;
-
-    // Stop audio
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach((t) => t.stop());
-      streamRef.current = null;
-    }
-
-    // Clean up AudioWorklet
-    sourceRef.current?.disconnect();
-    workletRef.current?.port.postMessage({ type: 'stop' });
-    workletRef.current?.disconnect();
-
-    // Suspend audio context
-    if (audioContextRef.current?.state === 'running') {
-      await audioContextRef.current.close();
-
-      audioContextRef.current = null;
-    }
-
-    socketRef.current?.close();
+    cleanupSocket(socketRef);
+    await cleanupAudioResources(
+      audioContextRef,
+      sourceRef,
+      workletRef,
+      streamRef,
+    );
   }, []);
+
+  useVisibilityListener({
+    isActive: isListening,
+    onPause: stopListening,
+    onResume: startListening,
+  });
 
   const forceStopListening = async () => {
     await stopListening();
     setIsListening(false);
   };
-
-  useEffect(() => {
-    if (!isListening) return;
-    const pause = async () => {
-      await stopListening();
-    };
-
-    const resume = async () => {
-      // Only resume if the tab is actually visible
-      if (!document.hidden) await startListening();
-    };
-
-    const onVisibility = () => {
-      if (document.hidden) pause();
-      else resume(); // tab became visible again
-    };
-
-    document.addEventListener('visibilitychange', onVisibility);
-    window.addEventListener('blur', pause);
-    window.addEventListener('focus', resume);
-    window.addEventListener('pagehide', pause);
-
-    return () => {
-      document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('blur', pause);
-      window.removeEventListener('focus', resume);
-      window.removeEventListener('pagehide', pause);
-      stopListening();
-    };
-  }, [startListening, stopListening, isListening]);
 
   return {
     analyser,
