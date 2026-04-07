@@ -2,6 +2,7 @@ import { useRef, useEffect, useState, useCallback } from 'react';
 import { z } from 'zod';
 
 import { attachBatchedWorkletMessageHandler } from './handlers/attachBatchedWorkletMessageHandler';
+import { setupAudioContext } from './setup/setupAudioContext';
 import { setupWorklet } from './setup/setupWorklet';
 import mergeOverlap from './utils/mergeOverlaps';
 
@@ -58,28 +59,18 @@ const useSpeechToText = (): useSpeechToTextReturn => {
       });
       streamRef.current = stream;
 
-      const audioContext = new AudioContext({
-        sampleRate: 16000,
+      const { audioContext, source, analyser } = setupAudioContext({
+        stream,
       });
       audioContextRef.current = audioContext;
+      sourceRef.current = source;
+      setAnalyser(analyser);
 
       // Add the worklet module first
       const { worklet } = await setupWorklet({
         audioContext,
       });
       workletRef.current = worklet;
-
-      // Creates a new audio source node object which can be used by the AudioWorklets to process to PCM format
-      const source = audioContext.createMediaStreamSource(stream);
-      sourceRef.current = source;
-
-      // Setup analyser node
-      const analyserNode = audioContext.createAnalyser();
-      analyserNode.fftSize = 1024;
-      analyserNode.smoothingTimeConstant = 0.8;
-      source.connect(analyserNode);
-      setAnalyser(analyserNode);
-
       source.connect(worklet);
 
       const { ticket } = await fetch('/api/ws-ticket').then((r) => r.json());
