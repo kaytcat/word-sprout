@@ -8,6 +8,11 @@ interface SetupAudioContextReturn {
   analyser: AnalyserNode;
 }
 
+/**
+ * Sets up the audio context for processing speech.
+ * @param param0 - The media stream from the user's microphone.
+ * @returns An object containing the audio context, source node, and analyser node.
+ */
 export const setupAudioContext = ({
   stream,
 }: SetupAudioContextParams): SetupAudioContextReturn => {
@@ -15,7 +20,7 @@ export const setupAudioContext = ({
     sampleRate: 16000,
   });
 
-  /// Creates a new audio source node object which can be used by the AudioWorklets to process to PCM format
+  // Creates a new audio source node object which can be used by the AudioWorklets to process to PCM format
   const source = audioContext.createMediaStreamSource(stream);
 
   // Setup analyser node

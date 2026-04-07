@@ -1,10 +1,10 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
-import { z } from 'zod';
 
-import { attachBatchedWorkletMessageHandler } from './handlers/attachBatchedWorkletMessageHandler';
+import { MessageEventHandler } from './handlers/messageEventHandler';
+import { onopenEventHandler } from './handlers/onopenEventHandler';
 import { setupAudioContext } from './setup/setupAudioContext';
+import { setupWebSocket } from './setup/setupWebSocket';
 import { setupWorklet } from './setup/setupWorklet';
-import mergeOverlap from './utils/mergeOverlaps';
 
 export interface useSpeechToTextReturn {
   analyser: AnalyserNode | null;
@@ -15,17 +15,10 @@ export interface useSpeechToTextReturn {
   isListening: boolean;
 }
 
-// Validate server messages
-const serverMessageSchema = z.object({
-  text: z.string().optional(),
-  type: z.string(),
-});
-
 const useSpeechToText = (): useSpeechToTextReturn => {
   // batching state
   const floatQueueRef = useRef<Float32Array[]>([]);
   const queuedSamplesRef = useRef(0);
-  const TARGET_SAMPLES = 640; // 40ms @ 16kHz
 
   const streamRef = useRef<MediaStream | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
@@ -59,6 +52,7 @@ const useSpeechToText = (): useSpeechToTextReturn => {
       });
       streamRef.current = stream;
 
+      // Setup the audio context
       const { audioContext, source, analyser } = setupAudioContext({
         stream,
       });
@@ -66,80 +60,31 @@ const useSpeechToText = (): useSpeechToTextReturn => {
       sourceRef.current = source;
       setAnalyser(analyser);
 
-      // Add the worklet module first
+      // Create the worklet
       const { worklet } = await setupWorklet({
         audioContext,
+        source,
       });
       workletRef.current = worklet;
-      source.connect(worklet);
 
-      const { ticket } = await fetch('/api/ws-ticket').then((r) => r.json());
-      const wsUrl = process.env.NEXT_PUBLIC_WS_URL;
+      // Setup WebSocket
+      const { socket } = await setupWebSocket();
 
-      if (!wsUrl) {
-        throw new Error('Missing NEXT_PUBLIC_WS_URL');
-      }
-
-      const ws = new WebSocket(`${wsUrl}?ticket=${encodeURIComponent(ticket)}`);
-
-      ws.binaryType = 'arraybuffer'; // important for sending raw PCM
-
-      ws.onopen = () => {
-        console.log('WebSocket connected');
-
-        // clear batching buffers when (re)connecting
-        floatQueueRef.current = [];
-        queuedSamplesRef.current = 0;
-
-        ws.send(
-          JSON.stringify({
-            sampleRate: audioContext.sampleRate,
-            type: 'config',
-          }),
-        );
-
-        console.log('Config sent starting audio stream.');
-
-        attachBatchedWorkletMessageHandler({
+      // Send Audio on WebSocket open
+      socket.onopen = () =>
+        onopenEventHandler({
+          audioContext,
           floatQueueRef,
-          onMessage: (message) => {
-            if (
-              socketRef.current?.readyState === WebSocket.OPEN &&
-              message !== undefined
-            ) {
-              socketRef.current.send(message);
-            }
-          },
           queuedSamplesRef,
-          targetSamples: TARGET_SAMPLES,
+          socket,
           worklet,
         });
-      };
 
       // Handle messages from server
-      ws.onmessage = (event: MessageEvent) => {
-        try {
-          const parsed = JSON.parse(event.data);
-          const validated = serverMessageSchema.parse(parsed);
+      socket.onmessage = (event: MessageEvent) =>
+        MessageEventHandler(event, setSpokenText);
 
-          const text = validated.text;
-          if (!text) return;
-          setSpokenText((prev: string[]) => {
-            const results = mergeOverlap(prev, text.split(' '));
-            return results;
-          });
-        } catch (err) {
-          console.error('Invalid message from server:', err);
-        }
-      };
-
-      // Handle errors
-      ws.onerror = (err) => console.error('socketRef error:', err);
-      ws.onclose = (err) => {
-        console.log('WS closed.', err);
-      };
-
-      socketRef.current = ws;
+      socketRef.current = socket;
     } catch (err) {
       console.error('Microphone access error:', err);
     }

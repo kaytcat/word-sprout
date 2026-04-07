@@ -4,7 +4,6 @@ interface AttachBatchedWorkletMessageHandlerParams {
   worklet: AudioWorkletNode;
   floatQueueRef: React.RefObject<Float32Array[]>;
   queuedSamplesRef: React.RefObject<number>;
-  targetSamples: number;
   onMessage: (message: ArrayBuffer | undefined) => void;
 }
 
@@ -15,7 +14,6 @@ export const attachBatchedWorkletMessageHandler = ({
   worklet,
   floatQueueRef,
   queuedSamplesRef,
-  targetSamples,
   onMessage,
 }: AttachBatchedWorkletMessageHandlerParams): void => {
   worklet.port.onmessage = (event) => {
@@ -23,7 +21,6 @@ export const attachBatchedWorkletMessageHandler = ({
       event,
       floatQueueRef,
       queuedSamplesRef,
-      targetSamples,
     });
 
     onMessage(audioMessage);

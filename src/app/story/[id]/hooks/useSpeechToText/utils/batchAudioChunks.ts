@@ -2,7 +2,6 @@ interface BatchAudioChunksParams {
   event: MessageEvent;
   floatQueueRef: React.RefObject<Float32Array[]>;
   queuedSamplesRef: React.RefObject<number>;
-  targetSamples: number;
 }
 
 /**
@@ -14,8 +13,8 @@ export const batchAudioChunks = ({
   event,
   floatQueueRef,
   queuedSamplesRef,
-  targetSamples,
 }: BatchAudioChunksParams): ArrayBuffer | undefined => {
+  const TARGET_SAMPLES = 640; // 40ms @ 16kHz
   const { samples } = event.data as {
     samples: Float32Array;
   };
@@ -24,13 +23,13 @@ export const batchAudioChunks = ({
   floatQueueRef.current.push(samples);
   queuedSamplesRef.current += samples.length;
 
-  while (queuedSamplesRef.current >= targetSamples) {
-    const out = new Float32Array(targetSamples);
+  while (queuedSamplesRef.current >= TARGET_SAMPLES) {
+    const out = new Float32Array(TARGET_SAMPLES);
     let offset = 0;
 
-    while (offset < targetSamples) {
+    while (offset < TARGET_SAMPLES) {
       const head = floatQueueRef.current[0];
-      const need = targetSamples - offset;
+      const need = TARGET_SAMPLES - offset;
 
       if (head.length <= need) {
         out.set(head, offset);
@@ -44,7 +43,7 @@ export const batchAudioChunks = ({
     }
 
     // Reset the queued samples counter
-    queuedSamplesRef.current -= targetSamples;
+    queuedSamplesRef.current -= TARGET_SAMPLES;
     return out.buffer;
   }
 };
