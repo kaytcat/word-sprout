@@ -1,6 +1,7 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
 import { z } from 'zod';
 
+import { attachBatchedWorkletMessageHandler } from './handlers/attachBatchedWorkletMessageHandler';
 import { setupWorklet } from './setup/setupWorklet';
 import mergeOverlap from './utils/mergeOverlaps';
 
@@ -108,44 +109,20 @@ const useSpeechToText = (): useSpeechToTextReturn => {
 
         console.log('Config sent starting audio stream.');
 
-        // Listen for messages from the worklet (PCM float32 chunks)
-        worklet.port.onmessage = (event) => {
-          const { speaking, samples } = event.data as {
-            speaking: boolean;
-            samples: Float32Array;
-          };
-
-          if (!speaking || socketRef.current?.readyState !== WebSocket.OPEN) {
-            return;
-          }
-
-          // batch 8ms chunks into ~40ms chunks before sending
-          floatQueueRef.current.push(samples);
-          queuedSamplesRef.current += samples.length;
-
-          while (queuedSamplesRef.current >= TARGET_SAMPLES) {
-            const out = new Float32Array(TARGET_SAMPLES);
-            let offset = 0;
-
-            while (offset < TARGET_SAMPLES) {
-              const head = floatQueueRef.current[0];
-              const need = TARGET_SAMPLES - offset;
-
-              if (head.length <= need) {
-                out.set(head, offset);
-                offset += head.length;
-                floatQueueRef.current.shift();
-              } else {
-                out.set(head.subarray(0, need), offset);
-                floatQueueRef.current[0] = head.subarray(need);
-                offset += need;
-              }
+        attachBatchedWorkletMessageHandler({
+          floatQueueRef,
+          onMessage: (message) => {
+            if (
+              socketRef.current?.readyState === WebSocket.OPEN &&
+              message !== undefined
+            ) {
+              socketRef.current.send(message);
             }
-
-            socketRef.current.send(out.buffer);
-            queuedSamplesRef.current -= TARGET_SAMPLES;
-          }
-        };
+          },
+          queuedSamplesRef,
+          targetSamples: TARGET_SAMPLES,
+          worklet,
+        });
       };
 
       // Handle messages from server
