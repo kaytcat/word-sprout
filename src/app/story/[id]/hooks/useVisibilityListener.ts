@@ -16,7 +16,6 @@ export const useVisibilityListener = ({
   isActive,
 }: UseVisibilityListenerProps) => {
   useEffect(() => {
-    console.log('SHOULD CHECK VISIBILITY', isActive);
     if (!isActive) return;
 
     const handlePause = async () => {

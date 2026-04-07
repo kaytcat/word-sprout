@@ -17,12 +17,16 @@ export const attachBatchedWorkletMessageHandler = ({
   onMessage,
 }: AttachBatchedWorkletMessageHandlerParams): void => {
   worklet.port.onmessage = (event) => {
-    const audioMessage = batchAudioChunks({
-      event,
-      floatQueueRef,
-      queuedSamplesRef,
-    });
+    try {
+      const audioMessage = batchAudioChunks({
+        event,
+        floatQueueRef,
+        queuedSamplesRef,
+      });
 
-    onMessage(audioMessage);
+      onMessage(audioMessage);
+    } catch (err) {
+      console.error('Error batching audio chunks:', err);
+    }
   };
 };
