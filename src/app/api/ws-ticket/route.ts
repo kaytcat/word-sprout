@@ -17,9 +17,9 @@ export async function GET() {
   const now = Math.floor(Date.now() / 1000);
   const exp = now + 60;
 
-  const key = new TextEncoder().encode(secret);
+  const key: Uint8Array = new TextEncoder().encode(secret);
 
-  const ticket = await new SignJWT({ scope: 'stt' })
+  const ticket: string = await new SignJWT({ scope: 'stt' })
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt(now)
     .setIssuer(issuer)
@@ -28,5 +28,5 @@ export async function GET() {
     .setSubject('anon')
     .sign(key);
 
-  return Response.json({ ticket, expiresAt: exp });
+  return Response.json({ expiresAt: exp, ticket });
 }

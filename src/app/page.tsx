@@ -1,16 +1,16 @@
 'use client';
 
-import useSvgatorAnimation from './hooks/useSvgatorAnimation';
 
 import AnimationSvg from '@/components/AnimationSvg';
 import LinkButton from '@/components/LinkButton';
+import useSvgatorAnimation from './hooks/useSvgatorAnimation';
 
 export default function Home() {
   const id = 'word-sprout-hero';
 
   useSvgatorAnimation({
-    id,
     animateOn: 'load',
+    id,
   });
 
   return (
@@ -25,7 +25,7 @@ export default function Home() {
             id={id}
             label="Word sprout hero"
             name="hero"
-            styles={{ width: '100%', height: '45vh' }}
+            styles={{ height: '45vh', width: '100%' }}
           />
         </div>
 

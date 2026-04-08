@@ -1,8 +1,8 @@
-import { memo, useEffect } from 'react';
 import classNames from 'classnames';
+import { memo, useEffect } from 'react';
 
-import { usePageStore } from '@/app/providers/pages-store-provider';
 import useSvgatorAnimation from '@/app/hooks/useSvgatorAnimation';
+import { usePageStore } from '@/app/providers/pages-store-provider';
 import AnimationSvg from '@/components/AnimationSvg';
 
 import styles from './index.module.css';
@@ -22,12 +22,13 @@ const Success = () => {
   }, [incrementPage]);
 
   useSvgatorAnimation({
-    id,
     animateOn: 'load',
+    id,
   });
 
   return (
     <div
+      data-testid="success"
       className={classNames('flex flex-col p-5', styles.success, {
         [styles.final]: isLastPage,
       })}
@@ -42,7 +43,7 @@ const Success = () => {
           id={id}
           name={isLastPage ? 'final-success' : 'success'}
           label="success"
-          styles={{ width: '100%', height: '100%' }}
+          styles={{ height: '100%', width: '100%' }}
         />
       </div>
     </div>

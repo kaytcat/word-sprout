@@ -38,41 +38,6 @@ export const defaultInitState: PageState = {
 export const createStoryStore = (initState: PageState = defaultInitState) => {
   return createStore<PageStore>()((set, get) => ({
     ...initState,
-    setTotalPages: (total) => {
-      const state = get();
-
-      set({
-        totalPages: total,
-        isFirstPage: state.currentPage === 0,
-        isLastPage: state.currentPage === total - 1,
-      });
-    },
-    restart: () => {
-      set(defaultInitState);
-    },
-    setReadingState: (state) => {
-      set({ readingState: state });
-    },
-    incrementPage: () => {
-      const state = get();
-      const nextPage = state.currentPage + 1;
-
-      if (state.animationState === 'animating') return;
-
-      if (state.currentPage >= state.totalPages) return;
-
-      set({
-        animationState: 'animating',
-        activeSlot: state.activeSlot === 'A' ? 'B' : 'A',
-        currentPage: nextPage,
-        direction: 'next',
-        isFirstPage: nextPage === 0,
-        isLastPage: nextPage === state.totalPages - 1,
-        prevPage: state.currentPage,
-        readingState: 'reading',
-      });
-    },
-
     decrementPage: () => {
       const state = get();
       const nextPage = state.currentPage - 1;
@@ -92,10 +57,45 @@ export const createStoryStore = (initState: PageState = defaultInitState) => {
         readingState: 'reading',
       });
     },
-
     finishAnimation: () => {
       set({
         animationState: 'idle',
+      });
+    },
+    incrementPage: () => {
+      const state = get();
+      const nextPage = state.currentPage + 1;
+
+      if (state.animationState === 'animating') return;
+
+      if (state.currentPage >= state.totalPages) return;
+
+      set({
+        activeSlot: state.activeSlot === 'A' ? 'B' : 'A',
+        animationState: 'animating',
+        currentPage: nextPage,
+        direction: 'next',
+        isFirstPage: nextPage === 0,
+        isLastPage: nextPage === state.totalPages - 1,
+        prevPage: state.currentPage,
+        readingState: 'reading',
+      });
+    },
+    restart: () => {
+      set(defaultInitState);
+    },
+
+    setReadingState: (state) => {
+      set({ readingState: state });
+    },
+
+    setTotalPages: (total) => {
+      const state = get();
+
+      set({
+        isFirstPage: state.currentPage === 0,
+        isLastPage: state.currentPage === total - 1,
+        totalPages: total,
       });
     },
   }));

@@ -1,13 +1,13 @@
-import { useEffect, useRef, memo, useMemo } from 'react';
 import classNames from 'classnames';
+import { useEffect, useRef, memo, useMemo } from 'react';
 
 import useSvgatorAnimation from '@/app/hooks/useSvgatorAnimation';
 import { usePageStore } from '@/app/providers/pages-store-provider';
 import AnimationSvg from '@/components/AnimationSvg';
 import { StoryItem } from '@/lib/story/types';
 
-import { createWordsList, updateMatchedWords } from './helpers';
 import StoryWord from '../StoryWord';
+import { createWordsList, updateMatchedWords } from './helpers';
 
 import styles from './index.module.css';
 
@@ -53,13 +53,14 @@ const Page = ({
     return () => {
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
       }
     };
-  }, [allWordsRead, timeoutRef, setReadingState]);
+  }, [allWordsRead, setReadingState]);
 
   useSvgatorAnimation({
-    id: imageSrc,
     animateOn: 'load',
+    id: imageSrc,
     pauseAt,
     resume: allWordsRead,
   });
@@ -80,13 +81,19 @@ const Page = ({
     >
       <div className="relative flex-1 min-h-0">
         <AnimationSvg
+          dataTestId={
+            active ? 'animation-svg-active' : 'animation-svg-inactive'
+          }
           id={imageSrc}
           name={imageSrc}
           label={imageLabel}
-          styles={{ width: '100%', height: '100%' }}
+          styles={{ height: '100%', width: '100%' }}
         />
       </div>
-      <p className="shrink-0 m-0 text-6xl text-zinc-700 leading-none text-center flex gap-x-2 gap-y-2 flex-wrap  justify-center">
+      <p
+        data-testid={active ? 'story-words' : 'story-words-inactive'}
+        className="shrink-0 m-0 text-6xl text-zinc-700 leading-none text-center flex gap-x-2 gap-y-2 flex-wrap  justify-center"
+      >
         {matchedWordsList.map(({ word, status }, index) => {
           return (
             <StoryWord

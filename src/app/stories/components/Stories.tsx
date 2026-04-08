@@ -1,8 +1,8 @@
 import { use } from 'react';
 
+import { StoryItem } from '@/lib/stories/types';
 import Story from './Story';
 
-import { StoryItem } from '@/lib/stories/types';
 
 export default function Stories({
   stories,

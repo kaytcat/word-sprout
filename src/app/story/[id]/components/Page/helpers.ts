@@ -7,13 +7,13 @@ import { MatchedWordsProps } from '@/lib/story/types';
  */
 export const createWordsList = (text: string): MatchedWordsProps[] => {
   return text
-    .replace('.', '')
+    .replaceAll('.', '')
     .toLowerCase()
     .split(' ')
     .map(
       (word): MatchedWordsProps => ({
-        word,
         status: 'unmatched',
+        word,
       }),
     );
 };

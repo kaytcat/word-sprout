@@ -1,10 +1,10 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
+import classNames from 'classnames';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import styles from './index.module.css';
 
-import classNames from 'classnames';
 
 const NavBar = () => {
   const currentPath = usePathname();

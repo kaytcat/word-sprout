@@ -1,7 +1,7 @@
 import classNames from 'classnames';
 
 import { usePageStore } from '@/app/providers/pages-store-provider';
-import ControlButton from '@/components/ControlButton/ControlButton';
+import ControlButton from '@/components/ControlButton';
 
 import styles from './index.module.css';
 
@@ -36,7 +36,11 @@ const FullControls = ({
           }
         />
       </div>
-      <ControlButton onClick={incrementPage} value="Next ▶" />
+      <ControlButton
+        ariaLabel="Next page"
+        onClick={incrementPage}
+        value="Next ▶"
+      />
     </>
   );
 };

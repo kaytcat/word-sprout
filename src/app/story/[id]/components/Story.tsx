@@ -1,16 +1,14 @@
 'use client';
 import { useEffect, useRef, use } from 'react';
 
-import Page from './Page';
-import StoryCard from './StoryCard';
-import Success from './Success';
-import StoryControls from './StoryControls';
-import BarVisualization from './BarVisualization';
-
-import useSpeechToText from '../hooks/useSpeechToText';
-
 import { usePageStore } from '@/app/providers/pages-store-provider';
 import { StoryProps } from '@/lib/story/types';
+import useSpeechToText from '../hooks/useSpeechToText';
+import BarVisualization from './BarVisualization';
+import Page from './Page';
+import StoryCard from './StoryCard';
+import StoryControls from './StoryControls';
+import Success from './Success';
 
 const Story = ({ story }: { story: Promise<StoryProps> }) => {
   const startedRef = useRef(false);
