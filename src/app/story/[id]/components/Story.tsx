@@ -10,8 +10,6 @@ import StoryCard from './StoryCard';
 import StoryControls from './StoryControls';
 import Success from './Success';
 
-
-
 const Story = ({ story }: { story: Promise<StoryProps> }) => {
   const startedRef = useRef(false);
   const { story: pages } = use(story);
