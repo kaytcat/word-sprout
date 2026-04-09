@@ -23,7 +23,7 @@ describe('useSpeechToText - Integration Tests', () => {
     connect: jest.fn(),
     disconnect: jest.fn(),
     port: {
-      onmessage: null as any,
+      onmessage: null,
       postMessage: jest.fn(),
     },
   } as unknown as AudioWorkletNode;
@@ -32,13 +32,13 @@ describe('useSpeechToText - Integration Tests', () => {
     getTracks: jest.fn(() => [{ kind: 'audio', stop: jest.fn() }]),
   } as unknown as MediaStream;
 
-  const mockSocket = {
+  const mockSocket: Partial<WebSocket> = {
     close: jest.fn(),
-    onmessage: null as any,
-    onopen: null as any,
+    onmessage: null,
+    onopen: null,
     readyState: WebSocket.OPEN,
     send: jest.fn(),
-  } as unknown as WebSocket;
+  };
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -60,9 +60,8 @@ describe('useSpeechToText - Integration Tests', () => {
     ]) as unknown as () => MediaStreamTrack[];
 
     // Mock AudioWorkletNode
-    (global as { AudioWorkletNode: any }).AudioWorkletNode = jest.fn(
-      () => mockWorklet,
-    );
+    (global as { AudioWorkletNode: typeof AudioWorkletNode }).AudioWorkletNode =
+      jest.fn(() => mockWorklet);
 
     // Mock getUserMedia
     Object.defineProperty(global.navigator, 'mediaDevices', {
@@ -73,7 +72,7 @@ describe('useSpeechToText - Integration Tests', () => {
     });
 
     // Mock AudioContext creation
-    (global as any).AudioContext = jest.fn(() => mockAudioContext);
+    global.AudioContext = jest.fn(() => mockAudioContext);
 
     // Mock AudioWorkletNode creation
     mockAudioContext.createMediaStreamSource = jest.fn(() => ({
@@ -84,8 +83,15 @@ describe('useSpeechToText - Integration Tests', () => {
     mockAudioContext.createAnalyser = jest.fn(() => mockAnalyserNode);
 
     // Mock WebSocket
-    (global as any).WebSocket = jest.fn(() => mockSocket);
-    (global.WebSocket as any).OPEN = 1;
+    const MockWebSocket = jest.fn(() => mockSocket);
+    Object.assign(MockWebSocket, {
+      CLOSED: 3,
+      CLOSING: 2,
+      CONNECTING: 0,
+      OPEN: 1,
+      prototype: WebSocket.prototype,
+    });
+    global.WebSocket = MockWebSocket as unknown as typeof WebSocket;
 
     // Mock AudioWorkletNode
     mockAudioContext.audioWorklet.addModule = jest
