@@ -9,6 +9,8 @@ on:
 jobs:
   test-and-lint:
     runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_WS_URL: ws://localhost:3001
 
     steps:
       - name: Checkout
