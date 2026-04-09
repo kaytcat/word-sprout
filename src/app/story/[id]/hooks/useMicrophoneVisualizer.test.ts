@@ -134,8 +134,9 @@ describe('useMicrophoneVisualizer', () => {
 
   it('should handle analyser changes', () => {
     const { rerender } = renderHook(
-      ({ analyser }) => useMicrophoneVisualizer(analyser),
-      { initialProps: { analyser: mockAnalyser } },
+      ({ analyser }: { analyser: AnalyserNode | null }) =>
+        useMicrophoneVisualizer(analyser),
+      { initialProps: { analyser: mockAnalyser as AnalyserNode | null } },
     );
 
     act(() => {

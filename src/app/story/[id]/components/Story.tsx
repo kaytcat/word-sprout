@@ -35,7 +35,7 @@ const Story = ({ story }: { story: Promise<StoryProps> }) => {
     startedRef.current = true;
     setTotalPages(pages.length);
     startListening();
-  }, []);
+  }, [pages.length, setTotalPages, startListening]);
 
   useEffect(() => {
     resetSpokenText();
