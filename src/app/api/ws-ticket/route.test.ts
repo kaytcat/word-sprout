@@ -57,19 +57,19 @@ describe('/api/ws-ticket', () => {
   it('throws error when WS_TICKET_SECRET is missing', async () => {
     delete process.env.WS_TICKET_SECRET;
 
-    await expect(GET()).rejects.toThrow('Missing env var: WS_TICKET_SECRET');
+    await expect(GET()).rejects.toThrow('Missing env var');
   });
 
   it('throws error when WS_TICKET_ISSUER is missing', async () => {
     delete process.env.WS_TICKET_ISSUER;
 
-    await expect(GET()).rejects.toThrow('Missing env var: WS_TICKET_ISSUER');
+    await expect(GET()).rejects.toThrow('Missing env var');
   });
 
   it('throws error when WS_TICKET_AUDIENCE is missing', async () => {
     delete process.env.WS_TICKET_AUDIENCE;
 
-    await expect(GET()).rejects.toThrow('Missing env var: WS_TICKET_AUDIENCE');
+    await expect(GET()).rejects.toThrow('Missing env var');
   });
 
   it('returns response with correct content-type', async () => {

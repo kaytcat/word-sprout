@@ -4,7 +4,7 @@ export const runtime = 'nodejs';
 
 function getRequiredEnv(name: string): string {
   const v = process.env[name];
-  if (!v) throw new Error(`Missing env var: ${name}`);
+  if (!v) throw new Error('Missing env var');
   return v;
 }
 

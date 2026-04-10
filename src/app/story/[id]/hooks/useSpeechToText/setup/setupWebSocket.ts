@@ -2,6 +2,15 @@ interface SetupWebSocketReturn {
   socket: WebSocket;
 }
 
+const validateWebSocketUrl = (url: string): boolean => {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'wss:' || parsed.protocol === 'ws:';
+  } catch {
+    return false;
+  }
+};
+
 export const setupWebSocket = async (): Promise<SetupWebSocketReturn> => {
   try {
     const response = await fetch('/api/ws-ticket');
@@ -15,8 +24,8 @@ export const setupWebSocket = async (): Promise<SetupWebSocketReturn> => {
 
     const wsUrl = process.env.NEXT_PUBLIC_WS_URL;
 
-    if (!wsUrl) {
-      throw new Error('Missing NEXT_PUBLIC_WS_URL');
+    if (!wsUrl || !validateWebSocketUrl(wsUrl)) {
+      throw new Error('Invalid or missing NEXT_PUBLIC_WS_URL');
     }
 
     const socket = new WebSocket(
