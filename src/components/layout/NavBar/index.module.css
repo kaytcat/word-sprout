@@ -4,3 +4,13 @@
   padding-bottom: 2px;
   border-bottom: 3px solid var(--accent-primary);
 }
+
+.link {
+  display: block;
+  transition: transform ease-in 0.2s;
+  will-change: transform;
+}
+
+.link:hover {
+  transform: translateY(-0.2rem);
+}

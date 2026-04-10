@@ -37,6 +37,7 @@
   --btn-primary-bg: var(--brand-1-4);
   --btn-primary-shadow: var(--brand-1-5);
 
-  --btn-secondary-bg: var(--brand-2-4);
+  --btn-secondary-bg: var(--brand-2-3);
+  --btn-secondary-bg-hover: var(--brand-2-4);
   --btn-secondary-shadow: var(--brand-2-5);
 }

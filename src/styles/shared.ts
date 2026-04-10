@@ -1,0 +1,1 @@
+export const buttonStyles = "bg-(--btn-secondary-bg) will-change-transform duration-150 transition-all ease-out px-7 py-3 text-size rounded-3xl hover:-translate-y-0.5 hover:bg-(--btn-secondary-bg-hover) cursor-pointer";

@@ -12,6 +12,8 @@ const Success = () => {
   const { isLastPage, incrementPage } = usePageStore((state) => state);
 
   useEffect(() => {
+    if (isLastPage) return;
+
     const timeoutId = setTimeout(() => {
       incrementPage();
     }, 1500);
@@ -19,7 +21,7 @@ const Success = () => {
     return () => {
       clearTimeout(timeoutId);
     };
-  }, [incrementPage]);
+  }, [incrementPage, isLastPage]);
 
   useSvgatorAnimation({
     animateOn: 'load',

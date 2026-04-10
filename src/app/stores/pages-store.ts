@@ -52,7 +52,7 @@ export const createStoryStore = (initState: PageState = defaultInitState) => {
         currentPage: nextPage,
         direction: 'prev',
         isFirstPage: nextPage === 0,
-        isLastPage: nextPage === state.totalPages - 1,
+        isLastPage: nextPage === state.totalPages,
         prevPage: state.currentPage,
         readingState: 'reading',
       });
@@ -68,7 +68,7 @@ export const createStoryStore = (initState: PageState = defaultInitState) => {
 
       if (state.animationState === 'animating') return;
 
-      if (state.currentPage >= state.totalPages) return;
+      if (nextPage > state.totalPages) return;
 
       set({
         activeSlot: state.activeSlot === 'A' ? 'B' : 'A',
@@ -76,7 +76,7 @@ export const createStoryStore = (initState: PageState = defaultInitState) => {
         currentPage: nextPage,
         direction: 'next',
         isFirstPage: nextPage === 0,
-        isLastPage: nextPage === state.totalPages - 1,
+        isLastPage: nextPage === state.totalPages,
         prevPage: state.currentPage,
         readingState: 'reading',
       });
@@ -94,7 +94,7 @@ export const createStoryStore = (initState: PageState = defaultInitState) => {
 
       set({
         isFirstPage: state.currentPage === 0,
-        isLastPage: state.currentPage === total - 1,
+        isLastPage: state.currentPage === total,
         totalPages: total,
       });
     },
