@@ -20,6 +20,7 @@ const Story = ({ story }: { story: Promise<StoryProps> }) => {
     currentPage,
     readingState,
     setTotalPages,
+    restart,
   } = usePageStore((state) => state);
   const {
     spokenText,
@@ -33,9 +34,13 @@ const Story = ({ story }: { story: Promise<StoryProps> }) => {
   useEffect(() => {
     if (startedRef.current) return;
     startedRef.current = true;
-    setTotalPages(pages.length);
+    setTotalPages(pages.length - 1);
     startListening();
-  }, [pages.length, setTotalPages, startListening]);
+
+    return () => {
+      restart();
+    };
+  }, [pages.length, setTotalPages, restart, startListening]);
 
   useEffect(() => {
     resetSpokenText();
