@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState, useCallback } from 'react';
+import { useRef, useState, useCallback } from 'react';
 
 import { useVisibilityListener } from '../useVisibilityListener';
 import { cleanupAudioResources } from './cleanup/cleanupAudioResources';
