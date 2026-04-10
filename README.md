@@ -6,7 +6,8 @@
 
 Real-time reading feedback powered by speech recognition
 
-<video src="./public/demo.mp4" autoplay loop muted playsinline width="100%"></video>
+[!Demo](https://github.com/user-attachments/assets/12a36d77-aca0-4762-9967-ba22ab155446)
+
 
 ## Overview
 
