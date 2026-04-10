@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import { buttonStyles } from '@/styles/shared';
+
 interface LinkButton {
   href: string;
   value: string;
@@ -8,7 +10,7 @@ interface LinkButton {
 const LinkButton = ({ href, value }: LinkButton) => {
   return (
     <Link
-      className="bg-(--btn-secondary-bg) duration-200 transition-colors px-6 py-2 text-size rounded-3xl font-semibold hover:bg-(--btn-secondary-bg-hover)"
+      className={buttonStyles}
       href={href}
     >
       {value}
