@@ -7,7 +7,7 @@ import { MatchedWordsProps } from '@/lib/story/types';
  */
 export const createWordsList = (text: string): MatchedWordsProps[] => {
   return text
-    .replaceAll('.', '')
+    .replaceAll(/[.?!]/g, '')
     .toLowerCase()
     .split(' ')
     .map(

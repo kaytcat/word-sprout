@@ -23,7 +23,7 @@ export const batchAudioChunks = ({
   floatQueueRef.current.push(samples);
   queuedSamplesRef.current += samples.length;
 
-  while (queuedSamplesRef.current >= TARGET_SAMPLES) {
+  if (queuedSamplesRef.current >= TARGET_SAMPLES) {
     const out = new Float32Array(TARGET_SAMPLES);
     let offset = 0;
 

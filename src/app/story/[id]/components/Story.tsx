@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, use } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 
 import { usePageStore } from '@/app/providers/pages-store-provider';
 import { StoryProps } from '@/lib/story/types';
@@ -21,7 +22,15 @@ const Story = ({ story }: { story: Promise<StoryProps> }) => {
     readingState,
     setTotalPages,
     restart,
-  } = usePageStore((state) => state);
+  } = usePageStore(useShallow((state) => ({
+    activeSlot: state.activeSlot,
+    animationState: state.animationState,
+    currentPage: state.currentPage,
+    prevPage: state.prevPage,
+    readingState: state.readingState,
+    restart: state.restart,
+    setTotalPages: state.setTotalPages,
+  })));
   const {
     spokenText,
     startListening,

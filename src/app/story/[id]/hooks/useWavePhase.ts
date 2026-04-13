@@ -51,7 +51,7 @@ export function useWavePhase({ isListening, level }: UseWavePhaseProps) {
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, [level, isListening]);
+  }, [isListening]);
 
   return phase;
 }
