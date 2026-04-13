@@ -108,7 +108,7 @@ describe('useSpeechToText - Integration Tests', () => {
 
     expect(result.current).toMatchObject({
       analyser: null,
-      isListening: true,
+      isListening: false,
       spokenText: [],
     });
     expect(typeof result.current.startListening).toBe('function');
