@@ -30,7 +30,7 @@ const useSpeechToText = (): useSpeechToTextReturn => {
   const workletRef = useRef<AudioWorkletNode | null>(null);
   const socketRef = useRef<WebSocket | null>(null);
 
-  const [isListening, setIsListening] = useState(true);
+  const [isListening, setIsListening] = useState(false);
   const [analyser, setAnalyser] = useState<AnalyserNode | null>(null);
   const [spokenText, setSpokenText] = useState<string[]>([]);
 
