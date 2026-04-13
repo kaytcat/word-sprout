@@ -20,8 +20,9 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline'",
       // Local images and SVGs; data: for inline SVGs; blob: for generated URLs
       "img-src 'self' data: blob:",
-      // Fonts are self-hosted (Next.js downloads Google Fonts at build time)
-      "font-src 'self'",
+      // Fonts are self-hosted (Next.js downloads Google Fonts at build time);
+      // data: needed for fonts embedded directly in SVG files (e.g. hero.svg)
+      "font-src 'self' data:",
       // Same-origin API calls, WebSocket connections, and Vercel Analytics beacons
       "connect-src 'self' wss: ws: https://va.vercel-scripts.com",
       // Audio from same origin
