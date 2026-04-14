@@ -156,7 +156,8 @@ pnpm run start           # Start production server
 
 ## License
 
-This is a personal project. Code is not licensed for reuse.
+This project is shared for educational and portfolio purposes only.  
+All rights reserved © 2026 Kaitlin R.
 
 ## Contact
 
